@@ -84,18 +84,70 @@ function similarity(a, b) {
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return 1 - d[m][n] / Math.max(m, n);
 }
-function listen(lang) {
+const MIC = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+const isBrave = !!navigator.brave;
+// erros em que o serviço de reconhecimento não funciona neste navegador: vai para o modo gravação
+const SR_BROKEN = ['unsupported', 'service-not-allowed', 'network', 'language-not-supported'];
+let srBroken = !SR || isBrave;
+function listen(lang, onStatus) {
   return new Promise((res, rej) => {
     if (!SR) return rej('unsupported');
     stopAudio();
     let r; try { r = new SR(); } catch { return rej('unsupported'); }
-    r.lang = LANGS[lang].sr; r.maxAlternatives = 5; r.interimResults = false;
-    let got = false;
-    r.onresult = e => { got = true; res([...e.results[0]].map(a => a.transcript)); };
-    r.onerror = e => rej(e.error);
-    r.onend = () => { if (!got) rej('no-speech'); };
-    try { r.start(); } catch { rej('unsupported'); }
+    r.lang = LANGS[lang].sr; r.maxAlternatives = 5; r.interimResults = true; r.continuous = false;
+    let finals = [], interim = '', failed = null, settled = false;
+    const finish = () => {
+      if (settled) return; settled = true; clearTimeout(timer);
+      if (finals.length) res(finals); else if (interim) res([interim]); else rej(failed || 'no-speech');
+    };
+    const timer = setTimeout(() => { try { r.stop(); } catch {} }, 9000);
+    r.onaudiostart = () => onStatus && onStatus('listening');
+    r.onspeechstart = () => onStatus && onStatus('speech');
+    r.onresult = e => {
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const resu = e.results[i];
+        if (resu.isFinal) finals = [...resu].map(a => a.transcript);
+        else { interim = resu[0].transcript; onStatus && onStatus('interim', interim); }
+      }
+    };
+    r.onerror = e => { failed = e.error; };
+    r.onend = finish;
+    try { r.start(); } catch { settled = true; clearTimeout(timer); rej('unsupported'); }
   });
+}
+// pede o microfone e mostra o volume captado em tempo real
+async function openMic(meterEl) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  let raf, ctx;
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
+    const buf = new Uint8Array(an.fftSize);
+    const tick = () => {
+      an.getByteTimeDomainData(buf); let peak = 0;
+      for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
+      const lvl = Math.min(1, peak / 50); meterEl && meterEl.style.setProperty('--lvl', lvl.toFixed(2));
+      if (lvl > 0.12) meterEl && (meterEl.dataset.heard = '1');
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+  } catch {}
+  return { stream, close() { cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); ctx && ctx.close(); meterEl && meterEl.style.setProperty('--lvl', 0); } };
+}
+function micErrorText(err) {
+  const ua = navigator.userAgent, safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua), ios = /iPhone|iPad/.test(ua);
+  if (err === 'not-allowed' || err === 'NotAllowedError' || err === 'SecurityError')
+    return 'O navegador bloqueou o microfone para este site. Clique no cadeado ao lado do endereço, permita o Microfone e recarregue a página.';
+  if (err === 'audio-capture' || err === 'NotFoundError' || err === 'NotReadableError')
+    return 'Não encontrei um microfone disponível. Confira se ele está conectado e se outro app (Zoom, Meet) não está usando.';
+  if (err === 'service-not-allowed')
+    return safari ? (ios ? 'No iPhone, o reconhecimento de voz precisa da Siri ligada (Ajustes → Siri). Enquanto isso, use o modo gravação.' : 'No Safari, o reconhecimento de voz precisa do Ditado ligado (Ajustes do Sistema → Teclado → Ditado). Enquanto isso, use o modo gravação.')
+      : 'Este navegador não liberou o serviço de reconhecimento de voz. Use o modo gravação.';
+  if (err === 'network') return 'O serviço de reconhecimento de voz do navegador não respondeu. Isso é comum no Brave e em redes corporativas. Use o modo gravação.';
+  if (err === 'language-not-supported') return 'Este navegador não reconhece fala neste idioma. Use o modo gravação.';
+  if (err === 'unsupported') return 'Este navegador não tem reconhecimento de voz. Use o modo gravação, ou abra no Chrome para ter a nota automática.';
+  if (err === 'no-speech') return 'Não ouvi nada. Toque no microfone, espere aparecer “Ouvindo…” e fale logo em seguida, perto do microfone.';
+  return 'Não consegui ouvir. Tente de novo.';
 }
 
 /* ---------- streak e XP ---------- */
@@ -214,7 +266,7 @@ function playerTop(pct) {
     <div class="progress"><i style="width:${pct}%"></i></div><span class="chip">${LANGS[P.lang].badge}</span></div>`;
 }
 function stepsBar(on) {
-  const steps = [['learn', '1 · Aprender'], ['practice', '2 · Praticar']]; if (SR) steps.push(['speak', '3 · Falar']);
+  const steps = [['learn', '1 · Aprender'], ['practice', '2 · Praticar']]; if (SR || MIC) steps.push(['speak', '3 · Falar']);
   return `<div class="steps">${steps.map(([k, t]) => `<span class="${k === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
 }
 
@@ -264,10 +316,10 @@ function distractors(x, n, field) {
   return pool.slice(0, n);
 }
 function renderQ() {
-  const q = P.queue[P.pos]; if (!q) return P.review ? finishReview() : (SR ? startSpeak() : finishLesson());
+  const q = P.queue[P.pos]; if (!q) return P.review ? finishReview() : ((SR || MIC) ? startSpeak() : finishLesson());
   const { lang } = P, L = LANGS[lang];
   P.answered = false; P.choice = null; P.built = [];
-  const pct = 5 + Math.round(P.pos / (P.queue.length) * (SR && !P.review ? 70 : 90));
+  const pct = 5 + Math.round(P.pos / (P.queue.length) * ((SR || MIC) && !P.review ? 70 : 90));
   let body = '';
   const showRom = S.settings.rom && L.rom;
   if (q.kind === 'listen') {
@@ -359,33 +411,70 @@ function startSpeak() {
 }
 function renderSpeak(msg = '') {
   const x = P.speakList[P.speakPos]; if (!x) return finishLesson();
-  const { lang } = P, L = LANGS[lang];
+  const { lang } = P, L = LANGS[lang], recMode = srBroken;
   $app.innerHTML = `<div class="player">${playerTop(80 + P.speakPos * 6)}${stepsBar('speak')}
     <span class="muted small">Frase ${P.speakPos + 1} de ${P.speakList.length}</span>
-    <div class="q-kind">Fale em voz alta</div>
+    <div class="q-kind">${recMode ? 'Grave e compare' : 'Fale em voz alta'}</div>
     <div class="q-prompt" lang="${L.tts}">${esc(tgt(x.it, lang))}</div>
     ${S.settings.rom && L.rom ? `<div class="rom">${esc(rom(x.it, lang))}</div>` : ''}<div class="mean">${esc(mean(x.it, lang))}</div>
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-      <button class="mic-big" id="mic" aria-label="Gravar">🎤</button>
+    <div class="mic-row">
+      <button class="mic-big" id="mic" aria-label="${recMode ? 'Gravar minha voz' : 'Falar'}">🎤</button>
+      <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <button class="btn" data-act="speak-hear">${ICON_PLAY.replace('<svg', '<svg width="14" height="14"')} Ouvir modelo</button></div>
-    <div id="speakfb" style="min-height:48px">${msg}</div></div>
-    <div class="bottom"><div class="in"><span class="grow muted small">Toque no microfone e leia a frase.</span>
+    <div id="speakfb" class="speakfb">${msg || `<span class="muted">${recMode ? 'Toque no microfone, leia a frase e toque de novo para parar. Depois compare com o modelo.' : 'Toque no microfone e leia a frase. Eu dou uma nota para a sua pronúncia.'}</span>`}</div>
+    <div class="small muted" style="margin-top:8px">${recMode ? (SR && !isBrave ? '<a href="#" data-act="speak-mode-auto">Tentar a nota automática de novo</a>' : '') : '<a href="#" data-act="speak-mode-rec">Não está funcionando? Use o modo gravação</a>'}</div></div>
+    <div class="bottom"><div class="in"><span class="grow muted small hide-sm">${recMode ? 'Modo gravação: você compara e avalia.' : 'Nota automática de pronúncia.'}</span>
       <button class="btn ghost" data-act="speak-skip">Pular</button><button class="btn primary" data-act="speak-next">Próxima →</button></div></div>`;
-  document.getElementById('mic').addEventListener('click', async e => {
-    const btn = e.currentTarget; btn.classList.add('on');
-    const fb = document.getElementById('speakfb'); fb.innerHTML = '<span class="muted">Ouvindo… fale agora</span>';
-    try {
-      const alts = await listen(lang);
-      const best = Math.max(...alts.map(a => similarity(a, tgt(x.it, lang))));
-      const ok = best >= 0.7; sfx(ok); if (ok && !x._ok) { x._ok = true; P.spoken++; }
-      fb.innerHTML = ok ? `<div class="fb-title" style="color:var(--ok)">Ótima pronúncia! (${Math.round(best * 100)}%)</div><div class="small muted">Entendi: “${esc(alts[0])}”</div>`
-        : `<div class="fb-title" style="color:var(--bad)">Tente de novo (${Math.round(best * 100)}%)</div><div class="small muted">Entendi: “${esc(alts[0])}”. Ouça o modelo e repita mais devagar.</div>`;
-    } catch (err) {
-      fb.innerHTML = `<span style="color:var(--bad)">${err === 'not-allowed' || err === 'service-not-allowed' ? 'Libere o microfone no navegador para treinar a fala.' : err === 'unsupported' ? 'O treino de fala funciona no Chrome, no Edge e no Safari.' : 'Não consegui ouvir. Tente de novo.'}</span>`;
-    }
-    btn.classList.remove('on');
-  });
+  const micBtn = document.getElementById('mic'), meter = document.getElementById('meter'), fb = document.getElementById('speakfb');
+  micBtn.addEventListener('click', () => recMode ? recordTurn(x, micBtn, meter, fb) : recognizeTurn(x, micBtn, meter, fb));
   setTimeout(() => play(lang, x.key), 250);
+}
+async function recognizeTurn(x, btn, meter, fb) {
+  if (btn.classList.contains('on')) return;
+  const { lang } = P;
+  btn.classList.add('on'); meter.classList.add('on'); fb.innerHTML = '<span class="muted">Abrindo o microfone…</span>';
+  try {
+    const alts = await listen(lang, (st, text) => {
+      if (st === 'listening') fb.innerHTML = '<b>Ouvindo…</b> <span class="muted">fale agora</span>';
+      else if (st === 'speech') { meter.dataset.heard = '1'; meter.style.setProperty('--lvl', .7); fb.innerHTML = '<b>Captei sua voz…</b>'; }
+      else if (st === 'interim') { meter.style.setProperty('--lvl', .4 + Math.random() * .5); fb.innerHTML = `<span class="muted">“${esc(text)}”</span>`; }
+    });
+    meter.style.setProperty('--lvl', 0);
+    const best = Math.max(...alts.map(a => similarity(a, tgt(x.it, lang))));
+    const ok = best >= 0.7; sfx(ok); if (ok && !x._ok) { x._ok = true; P.spoken++; }
+    fb.innerHTML = ok ? `<div class="fb-title" style="color:var(--ok)">Ótima pronúncia! (${Math.round(best * 100)}%)</div><div class="small muted">Entendi: “${esc(alts[0])}”</div>`
+      : `<div class="fb-title" style="color:var(--bad)">Tente de novo (${Math.round(best * 100)}%)</div><div class="small muted">Entendi: “${esc(alts[0])}”. Ouça o modelo e repita mais devagar.</div>`;
+  } catch (err) {
+    if (SR_BROKEN.includes(err)) { srBroken = true; return renderSpeak(`<span style="color:var(--bad)">${esc(micErrorText(err))}</span>`); }
+    fb.innerHTML = `<span style="color:var(--bad)">${esc(micErrorText(err))}</span>`;
+  } finally { btn.classList.remove('on'); meter.classList.remove('on'); }
+}
+let recState = null;
+async function recordTurn(x, btn, meter, fb) {
+  if (recState) { recState.stop(); return; }
+  if (!MIC || !window.MediaRecorder) { fb.innerHTML = `<span style="color:var(--bad)">Este navegador não permite gravar áudio. Use o Chrome, o Edge ou o Safari atualizados.</span>`; return; }
+  stopAudio();
+  let mic;
+  fb.innerHTML = '<span class="muted">Abrindo o microfone… se o navegador perguntar, toque em Permitir.</span>';
+  try { mic = await openMic(meter); } catch (e) { fb.innerHTML = `<span style="color:var(--bad)">${esc(micErrorText(e.name))}</span>`; return; }
+  const chunks = [], rec = new MediaRecorder(mic.stream);
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  btn.classList.add('on'); meter.classList.add('on'); delete meter.dataset.heard;
+  fb.innerHTML = '<b>Gravando…</b> <span class="muted">leia a frase e toque no microfone para parar</span>';
+  const auto = setTimeout(() => recState && recState.stop(), 10000);
+  recState = { stop: () => { clearTimeout(auto); if (rec.state !== 'inactive') rec.stop(); } };
+  rec.onstop = () => {
+    const heard = meter.dataset.heard === '1';
+    mic.close(); recState = null; btn.classList.remove('on'); meter.classList.remove('on');
+    const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }));
+    if (P.myRec) URL.revokeObjectURL(P.myRec); P.myRec = url;
+    fb.innerHTML = `${heard ? '' : '<div class="small" style="color:var(--bad);margin-bottom:6px">O microfone captou pouco som. Se a gravação ficar muda, confira se o microfone certo está selecionado no sistema.</div>'}
+      <div class="compare"><button class="btn" data-act="hear-me">▶ Minha voz</button><button class="btn" data-act="speak-hear">▶ Modelo</button></div>
+      <div class="small muted" style="margin:10px 0 6px">Como ficou?</div>
+      <div class="compare"><button class="btn" data-act="self-ok">👍 Ficou parecido</button><button class="btn ghost" data-act="self-retry">↻ Gravar de novo</button></div>`;
+    new Audio(url).play().catch(() => {});
+  };
+  rec.start();
 }
 
 /* resultado */
@@ -449,6 +538,11 @@ document.addEventListener('click', e => {
   else if (act === 'replay-slow') play(P.lang, P.queue[P.pos].key, { slow: true });
   else if (act === 'speak-hear') play(P.lang, P.speakList[P.speakPos].key);
   else if (act === 'speak-next' || act === 'speak-skip') { P.speakPos++; renderSpeak(); }
+  else if (act === 'speak-mode-rec') { e.preventDefault(); srBroken = true; renderSpeak(); }
+  else if (act === 'speak-mode-auto') { e.preventDefault(); srBroken = false; renderSpeak(); }
+  else if (act === 'hear-me' && P.myRec) { stopAudio(); new Audio(P.myRec).play().catch(() => {}); }
+  else if (act === 'self-retry') document.getElementById('mic').click();
+  else if (act === 'self-ok') { const x = P.speakList[P.speakPos]; if (!x._ok) { x._ok = true; P.spoken++; } sfx(true); P.speakPos++; renderSpeak(); }
   else if (act === 'exit' && P && P.phase === 'practice' && P.pos > 0 && !confirm('Sair da aula? O progresso desta aula será perdido.')) e.preventDefault();
 });
 document.addEventListener('keydown', e => {
@@ -461,7 +555,7 @@ document.addEventListener('keydown', e => {
 /* ---------- rotas ---------- */
 const go = h => { location.hash = h; };
 function route() {
-  stopAudio(); window.scrollTo(0, 0);
+  stopAudio(); if (recState) recState.stop(); window.scrollTo(0, 0);
   const parts = location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
   if (parts[0] !== 'l' && parts[0] !== 'r') P = null;
   if (parts[0] === 'c') viewCourse(parts[1]);
