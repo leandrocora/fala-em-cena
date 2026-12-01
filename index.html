@@ -4,16 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-<title>Fluente · Idiomas para tecnologia</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f7cff'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>F</text></svg>">
-<link rel="stylesheet" href="style.css?v=2">
+<meta name="theme-color" content="#0d0906">
+<title>Fala em Cena · Aprenda idiomas vivendo a história</title>
+<meta name="description" content="Um jogo point-and-click para aprender mandarim, espanhol, alemão, japonês, francês e português em situações reais, com áudio em cada fala.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/mercado.webp" as="image">
+<link rel="stylesheet" href="lp.css?v=2">
 </head>
 <body>
-<div id="app" aria-live="polite"></div>
-<div id="toast" role="status"></div>
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/icon.svg" alt=""><span>Fala <i>em</i> Cena</span></a>
+  <nav><a href="#como" data-i="n1">Como funciona</a><a href="#elenco" data-i="n2">Personagens</a><a href="#idiomas" data-i="n3">Idiomas</a></nav>
+  <label class="speak"><span data-i="speak">Eu falo</span><span class="nat-slot"></span></label>
+  <a class="btn sm" href="jogo.html" data-i="play">Jogar</a>
+</header>
+
+<section class="hero" id="top">
+  <img class="hero-bg" src="assets/mercado.webp" alt="Lia entra no mercadinho; Kai sorri atrás do balcão">
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <span class="kick" data-i="kick">Um jogo para aprender idiomas</span>
+    <h1 data-i="h1">Aprenda idiomas <i>vivendo</i> a história.</h1>
+    <p data-i="lead">Você é a Lia, recém-chegada a um país novo. Para passar pela imigração, comprar água ou sobreviver à primeira reunião, você precisa falar. Clique no cenário, escolha a fala, ouça cada palavra.</p>
+    <div class="pickrow"><label class="field"><span data-i="speak2">Eu falo</span><span class="nat-slot"></span></label><label class="field"><span data-i="learn">Quero aprender</span><select id="learn" aria-label="Quero aprender"></select></label></div>
+    <div class="ctas"><a class="btn" id="go" href="jogo.html#/destino" data-i="cta">▶ Jogar o episódio 1</a><a class="btn ghost" href="aulas.html" data-i="lessons">Aulas rápidas</a></div>
+    <small data-i="free">Grátis, no navegador. Funciona no celular e no computador.</small>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="m-cue" data-i="mcue">👆 <b>Sua vez:</b> cumprimente o vendedor. Ainda é de manhã.</div>
+    <div class="m-dlg"><img src="assets/kai.webp" alt=""><div><span class="m-nm">Kai</span><b>いらっしゃいませ!</b><small>Irasshaimase!</small><em data-i="msub"><span>PT</span>Bem-vinda à loja!</em></div></div>
+    <div class="m-opts"><div class="m-opt"><span>1</span><b>おやすみなさい。</b><i>🔊</i></div><div class="m-opt sel"><span>2</span><b>おはようございます。</b><i>🔊</i></div><div class="m-opt"><span>3</span><b>さようなら。</b><i>🔊</i></div></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap two">
+    <div><span class="kick" data-i="wk">Por que um jogo</span><h2 data-i="wh">Bom no app, travado na vida real?</h2></div>
+    <div class="why-t"><p data-i="w1">Muita gente aprendeu inglês jogando: você precisava entender o diálogo para avançar, então entendia. O Fala em Cena usa a mesma lógica dos jogos de investigação e das <i>visual novels</i>: cada cena é uma situação real, e cada escolha é uma frase de verdade, com áudio.</p>
+    <p data-i="w2">Em vez de decorar listas, você resolve problemas: achar a água na geladeira com as etiquetas no idioma local, pedir o café para levar, entender o funcionário do metrô sem legenda.</p></div>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="wrap"><span class="kick" data-i="hk">Como funciona</span><h2 data-i="hh">Quatro mecânicas, uma história</h2>
+    <div class="cards">
+      <article><span class="n">1</span><h3 data-i="c1h">Clique no cenário</h3><p data-i="c1p">Fale com as pessoas, abra a geladeira, olhe o cardápio. O jogo mostra sempre o que fazer agora, com a lista da missão no canto.</p></article>
+      <article><span class="n">2</span><h3 data-i="c2h">Escolha a fala</h3><p data-i="c2p">Cada clique numa opção toca o áudio. Ouça todas, escolha e confirme. Errou? A Lia pensa em voz alta, em português, e explica o que você disse.</p></article>
+      <article><span class="n">3</span><h3 data-i="c3h">Treine o ouvido</h3><p data-i="c3p">Nos desafios de escuta a frase vem sem legenda. Dá para repetir e ouvir devagar. Quando ficar fácil, desligue a tradução de vez.</p></article>
+      <article><span class="n">4</span><h3 data-i="c4h">Guarde o que aprendeu</h3><p data-i="c4p">Os itens vão para a mochila com o nome no idioma local, e as frases vão para o diário do episódio, com áudio.</p></article>
+    </div></div>
+</section>
+
+<section class="cast" id="elenco">
+  <div class="wrap"><span class="kick" data-i="pk">Personagens</span><h2 data-i="ph">Quem entra em cena</h2>
+    <div class="people">
+      <article><img src="assets/lia.webp" alt="Lia"><div><h3>Lia <small data-i="l1">você joga com ela</small></h3><p data-i="l2">Designer brasileira recém-chegada. Mudou de país para trabalhar num estúdio de produto e precisa se virar no idioma local desde o primeiro minuto.</p></div></article>
+      <article><img src="assets/kai.webp" alt="Kai"><div><h3>Kai <small data-i="k1">café e mercadinho</small></h3><p data-i="k2">Vizinho da Lia. Atende no balcão, conhece o bairro inteiro e tem paciência infinita com quem está aprendendo.</p></div></article>
+      <article><img src="assets/celeste.webp" alt="Celeste"><div><h3>Celeste <small data-i="e1">líder do time</small></h3><p data-i="e2">Contratou a Lia e combinou de só falar com ela no idioma local. Exigente, mas sempre com um sorriso.</p></div></article>
+    </div></div>
+</section>
+
+<section class="season">
+  <div class="wrap"><span class="kick" data-i="sk">Temporada 1</span><h2 data-i="sh">Primeira semana</h2>
+    <ol class="eps">
+      <li><b>01</b><span data-i="ep01t">Chegada</span><small data-i="ep01d">Passar pela imigração</small></li>
+      <li><b>02</b><span data-i="ep02t">O mercadinho</span><small data-i="ep02d">Comprar uma garrafa de água</small></li>
+      <li><b>03</b><span data-i="ep03t">O café</span><small data-i="ep03d">Pedir um café para levar</small></li>
+      <li><b>04</b><span data-i="ep04t">O metrô</span><small data-i="ep04d">Achar a linha certa</small></li>
+      <li><b>05</b><span data-i="ep05t">Primeiro dia</span><small data-i="ep05d">Sobreviver à daily</small></li>
+      <li><b>06</b><span data-i="ep06t">Almoço com o time</span><small data-i="ep06d">Pedir e puxar conversa</small></li>
+    </ol></div>
+</section>
+
+<section class="langs" id="idiomas">
+  <div class="wrap"><span class="kick" data-i="lk">7 destinos</span><h2 data-i="lh">A mesma história em vários idiomas</h2>
+    <p class="lead" data-i="ll">Escolha para onde a Lia se muda. As vozes, os preços e os nomes mudam com o país. A língua que você já fala não aparece aqui.</p>
+    <div class="stamps" id="stamps"></div></div>
+</section>
+
+<section class="final">
+  <img src="assets/cafe.webp" alt="">
+  <div class="final-in"><h2 data-i="fh">A Lia acabou de pousar.<br><i>O que ela vai dizer?</i></h2><a class="btn" href="jogo.html#/destino" data-i="fc">▶ Começar a história</a></div>
+</section>
+
+<footer><span data-i="f1">Fala em Cena · protótipo</span><span data-i="f2">Vozes sintéticas do macOS. Fontes DM Sans e Instrument Serif (licença OFL).</span><a href="aulas.html" data-i="lessons2">Aulas rápidas</a></footer>
+<script src="native.js?v=1"></script>
+<script src="data.js?v=3"></script>
+<script src="lp.js?v=1"></script>
 </body>
 </html>

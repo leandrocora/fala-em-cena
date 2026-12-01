@@ -172,3 +172,11 @@ kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-botto
 .speakfb{min-height:56px}
 .compare{display:flex;gap:8px;flex-wrap:wrap}
 .speakfb a,.small a{color:var(--c)}
+
+.story-cta{display:grid;gap:6px;padding:20px;margin:16px 0 4px;text-decoration:none;color:#fbf3e6;border:0;background:linear-gradient(90deg,rgba(23,17,12,.92),rgba(23,17,12,.55)),url(assets/mercado.webp) center/cover}
+.story-cta .sc-k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f0a43a}
+.story-cta b{font-size:22px}.story-cta .muted{color:#e2d6c6}
+.story-cta .btn{justify-self:start;background:#f0a43a;border-color:#f0a43a;color:#17110c;margin-top:6px}
+.logo{font-size:14px}
+.native-chip{padding:3px 4px 3px 10px}
+.app-sel{font:inherit;font-weight:700;border:0;border-radius:999px;padding:4px 8px;background:var(--surface-2);color:var(--ink);cursor:pointer}

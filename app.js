@@ -1,6 +1,9 @@
-/* Fluente — app de idiomas para tecnologia. Vanilla JS, sem dependências. */
+/* Fala em Cena · Aulas rápidas — app de idiomas para tecnologia. Vanilla JS, sem dependências. */
 (() => {
-const CUR = window.CURRICULUM, LANGS = window.LANGS, ORDER = window.LANG_ORDER;
+const CUR = window.CURRICULUM, LANGS = window.LANGS;
+const NAT = window.NATIVE ? NATIVE.get() : 'pt';
+const ORDER = window.LANG_ORDER.filter(k => k !== NAT); // a língua que a pessoa fala não aparece para aprender
+window.addEventListener('nativechange', () => location.reload());
 const $app = document.getElementById('app');
 const STORE = 'fluente-v1';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -26,7 +29,7 @@ function nextLesson(lang) {
 const mistakesOf = lang => Object.keys(S.mistakes[lang] || {});
 const getItem = key => { const [lv, li, ii] = key.split('-'); return levelById(lv).lessons[+li].items[+ii]; };
 const tgt = (it, lang) => it[lang];
-const mean = (it, lang) => lang === 'pt' ? it.en : it.pt;
+const mean = (it, lang) => (NAT !== lang && it[NAT]) || (lang === 'en' ? it.pt : it.en); // significado na língua da pessoa
 const rom = (it, lang) => LANGS[lang].rom ? it[LANGS[lang].rom] : '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -166,9 +169,10 @@ const streakAlive = () => S.lastDay === today() || S.lastDay === new Date(Date.n
 function topBar() {
   const st = streakAlive() ? S.streak : 0;
   return `<header class="top">
-    <a class="brand" href="#/"><span class="logo">F</span>Fluente</a>
+    <a class="brand" href="#/"><span class="logo">fc</span>Aulas rápidas</a>
     <div class="chips">
       <span class="chip" title="Dias seguidos estudando">🔥 ${st}</span>
+      <label class="chip native-chip" title="A língua que você fala sai da lista">🗣️ ${NATIVE.select('app-sel')}</label>
       <span class="chip hide-sm" title="Pontos de experiência">⭐ ${S.xp} XP</span>
       <button class="icon-btn" data-act="settings" aria-label="Ajustes">⚙︎</button>
     </div></header>`;
@@ -177,7 +181,7 @@ function topBar() {
 /* ---------- tela inicial ---------- */
 function viewHome() {
   setAccent(null);
-  const last = S.last && LANGS[S.last] ? S.last : null;
+  const last = S.last && LANGS[S.last] && S.last !== NAT ? S.last : null;
   let hero = '';
   if (last) {
     const nx = nextLesson(last), L = LANGS[last];
@@ -201,12 +205,13 @@ function viewHome() {
   }).join('');
   $app.innerHTML = `<div class="wrap">${topBar()}
     <h1>${last ? 'Bom te ver de novo.' : 'Escolha um idioma e comece hoje.'}</h1>
-    <p class="muted">30 aulas por idioma, do A1 ao C1, com áudio nativo, exercícios e treino de pronúncia. São 10 a 15 minutos por aula.</p>
+    <p class="muted">${ORDER.length} idiomas, sem o que você já fala (${NATIVE.label(NAT)}). 30 aulas por idioma, do A1 ao C1, com áudio nativo, exercícios e treino de pronúncia. São 10 a 15 minutos por aula.</p>
+    <a class="card story-cta" href="jogo.html"><span class="sc-k">Novo · Modo história</span><b>Fala em Cena: aprenda jogando</b><span class="muted small">Viva a primeira semana da Lia num país novo: imigração, mercadinho, café, metrô e trabalho. Clique no cenário, escolha as falas e ouça tudo.</span><span class="btn primary">▶ Jogar</span></a>
     ${hero}
     <div class="section-title"><h2>Idiomas</h2><span class="muted small">por importância no mercado de tecnologia</span></div>
     <div class="lang-list">${list}</div>
     <details class="card why-order"><summary>Por que essa ordem?</summary>
-      <p>É uma estimativa minha, não um ranking oficial. Considerei três fatores: o tamanho das economias onde o idioma é falado, o peso desses países no mercado de tecnologia e a procura por profissionais estrangeiros. O português aparece por último porque já é sua língua; ele serve para revisar ou para ensinar a colegas estrangeiros. O inglês ficou de fora porque não estava no pedido.</p>
+      <p>É uma estimativa minha, não um ranking oficial. Considerei três fatores: o tamanho das economias onde o idioma é falado, o peso desses países no mercado de tecnologia e a procura por profissionais estrangeiros. O inglês vem primeiro porque é a língua comum da tecnologia. A língua que você marcou em 🗣️ sai da lista, porque não faz sentido aprender o que você já fala.</p>
       <p>Uma aula por dia leva você ao fim do C1 em cerca de 1 mês por idioma. Para chegar à fluência de verdade, some a isso conversação e conteúdo real, como podcasts, vídeos e reuniões.</p>
     </details></div>`;
 }
