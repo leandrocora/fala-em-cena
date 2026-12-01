@@ -1,0 +1,88 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("https://leandrocora.github.io/fala-em-cena/assets/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("https://leandrocora.github.io/fala-em-cena/assets/dm-sans.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #182b2c;
+  --muted: #4b605b;
+  --paper: #f6f0e5;
+  --panel: #fffaf2;
+  --line: #d6ccbb;
+  --accent: #8b452d;
+  font: 100%/1.5 "DM Sans", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .24em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.top { background: #152b2c; color: #fff7e8; }
+.bar {
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #50706b;
+  font-size: .92rem;
+}
+.bar a:focus-visible { outline-color: #f0b375; }
+.brand { font-weight: 750; }
+.hero { padding-block: clamp(2.6rem, 7vw, 5.4rem) clamp(2.3rem, 5vw, 4.3rem); }
+h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+h1 { font-size: clamp(3.6rem, 10vw, 7.2rem); line-height: .91; margin: 0; }
+.hero p { font-size: clamp(1rem, 2.1vw, 1.22rem); color: #f1dcc2; margin: 1.2rem 0 0; }
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem clamp(1rem, 3vw, 2.15rem);
+  padding-block: .9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .94rem;
+  font-weight: 650;
+}
+.menu a { display: inline-flex; align-items: center; min-height: 2.4rem; }
+main { padding-bottom: 3rem; }
+section { margin-block: clamp(2.4rem, 7vw, 5.2rem); }
+h2 { margin: 0 0 1.1rem; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; }
+.grid { display: grid; gap: clamp(.9rem, 2.5vw, 1.7rem); }
+.scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.portraits, .objects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+figure {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  overflow: hidden;
+  background: var(--panel);
+}
+.image { display: block; }
+.image:focus-visible { outline-offset: -4px; position: relative; z-index: 1; }
+.image img { display: block; width: 100%; height: auto; background: #d7c4a7; }
+.portraits img { aspect-ratio: 1; object-fit: cover; }
+.objects img { aspect-ratio: 1.8; max-height: 14rem; padding: 1rem; object-fit: contain; background: #ece0cc; }
+figcaption { padding: .85rem clamp(.75rem, 2vw, 1.3rem); }
+figcaption h3 { font-size: clamp(1.02rem, 2.2vw, 1.25rem); line-height: 1.24; margin: 0; }
+figcaption p { color: var(--muted); margin: .3rem 0 0; font-size: .92rem; }
+.actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .9rem; margin-top: .6rem; }
+.download { font-size: .9rem; font-weight: 700; color: var(--accent); min-height: 1.9rem; }
+.download:hover, .menu a:hover { text-decoration-thickness: 2px; }
+.size { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+footer { border-top: 1px solid var(--line); padding-block: 1.3rem 2.5rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 40rem) {
+  .scenes { grid-template-columns: 1fr; }
+  .portraits, .objects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 23rem) {
+  .wrap { width: min(100% - 1.5rem, 76rem); }
+}
