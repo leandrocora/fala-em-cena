@@ -106,7 +106,7 @@ a{color:inherit}
 .hud-r{margin-left:auto;display:flex;gap:8px}
 .hbtn{position:relative;min-width:42px;height:42px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;font-weight:800;font-size:16px;display:grid;place-items:center}
 .hbtn:hover{border-color:var(--amber)}
-.hbtn.bag span{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--amber);color:var(--ink);font-size:11px;display:grid;place-items:center;padding:0 5px}
+.hbtn.bag #bagn{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--amber);color:var(--ink);font-size:11px;display:grid;place-items:center;padding:0 5px}
 .hbtn.pop{animation:popb .5s}
 @keyframes popb{40%{transform:scale(1.3)}}
 .quest{max-width:min(330px,52vw);padding:10px 14px;border-radius:14px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);cursor:pointer}

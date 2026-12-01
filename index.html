@@ -9,7 +9,8 @@
 <meta name="description" content="Um jogo point-and-click para aprender mandarim, espanhol, alemão, japonês, francês e português em situações reais, com áudio em cada fala.">
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" href="assets/mercado.webp" as="image">
-<link rel="stylesheet" href="lp.css?v=2">
+<link rel="stylesheet" href="lp.css?v=3">
+<link rel="stylesheet" href="icons.css">
 </head>
 <body>
 <header class="nav">
@@ -27,13 +28,13 @@
     <h1 data-i="h1">Aprenda idiomas <i>vivendo</i> a história.</h1>
     <p data-i="lead">Você é a Lia, recém-chegada a um país novo. Para passar pela imigração, comprar água ou sobreviver à primeira reunião, você precisa falar. Clique no cenário, escolha a fala, ouça cada palavra.</p>
     <div class="pickrow"><label class="field"><span data-i="speak2">Eu falo</span><span class="nat-slot"></span></label><label class="field"><span data-i="learn">Quero aprender</span><select id="learn" aria-label="Quero aprender"></select></label></div>
-    <div class="ctas"><a class="btn" id="go" href="jogo.html#/destino" data-i="cta">▶ Jogar o episódio 1</a><a class="btn ghost" href="aulas.html" data-i="lessons">Aulas rápidas</a></div>
+    <div class="ctas"><a class="btn" id="go" href="jogo.html#/destino"><span class="material-icon" aria-hidden="true">play_arrow</span><span data-i="cta">Jogar o episódio 1</span></a><a class="btn ghost" href="aulas.html" data-i="lessons">Aulas rápidas</a></div>
     <small data-i="free">Grátis, no navegador. Funciona no celular e no computador.</small>
   </div>
   <div class="mock" aria-hidden="true">
-    <div class="m-cue" data-i="mcue">👆 <b>Sua vez:</b> cumprimente o vendedor. Ainda é de manhã.</div>
+    <div class="m-cue" ><span class="material-icon" aria-hidden="true">touch_app</span> <span data-i="mcue"><b>Sua vez:</b> cumprimente o vendedor. Ainda é de manhã.</span></div>
     <div class="m-dlg"><img src="assets/kai.webp" alt=""><div><span class="m-nm">Kai</span><b>いらっしゃいませ!</b><small>Irasshaimase!</small><em data-i="msub"><span>PT</span>Bem-vinda à loja!</em></div></div>
-    <div class="m-opts"><div class="m-opt"><span>1</span><b>おやすみなさい。</b><i>🔊</i></div><div class="m-opt sel"><span>2</span><b>おはようございます。</b><i>🔊</i></div><div class="m-opt"><span>3</span><b>さようなら。</b><i>🔊</i></div></div>
+    <div class="m-opts"><div class="m-opt"><span>1</span><b>おやすみなさい。</b><i><span class="material-icon" aria-hidden="true">volume_up</span></i></div><div class="m-opt sel"><span>2</span><b>おはようございます。</b><i><span class="material-icon" aria-hidden="true">volume_up</span></i></div><div class="m-opt"><span>3</span><b>さようなら。</b><i><span class="material-icon" aria-hidden="true">volume_up</span></i></div></div>
   </div>
 </section>
 
@@ -84,12 +85,13 @@
 
 <section class="final">
   <img src="assets/cafe.webp" alt="">
-  <div class="final-in"><h2 data-i="fh">A Lia acabou de pousar.<br><i>O que ela vai dizer?</i></h2><a class="btn" href="jogo.html#/destino" data-i="fc">▶ Começar a história</a></div>
+  <div class="final-in"><h2 data-i="fh">A Lia acabou de pousar.<br><i>O que ela vai dizer?</i></h2><a class="btn" href="jogo.html#/destino"><span class="material-icon" aria-hidden="true">play_arrow</span><span data-i="fc">Começar a história</span></a></div>
 </section>
 
-<footer><span data-i="f1">Fala em Cena · protótipo</span><span data-i="f2">Vozes sintéticas do macOS. Fontes DM Sans e Instrument Serif (licença OFL).</span><a href="aulas.html" data-i="lessons2">Aulas rápidas</a></footer>
+<footer><span data-i="f1">Fala em Cena · protótipo</span><span data-i="f2">Vozes sintéticas do macOS. Fontes DM Sans e Instrument Serif (licença OFL).</span><a href="aulas.html" data-i="lessons2">Aulas rápidas</a><a href="ilustracoes.html" data-i="gallery">Galeria de arte</a></footer>
+<script src="icons.js"></script>
 <script src="native.js?v=1"></script>
 <script src="data.js?v=3"></script>
-<script src="lp.js?v=1"></script>
+<script src="lp.js?v=2"></script>
 </body>
 </html>

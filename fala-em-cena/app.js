@@ -32,8 +32,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const setAccent = lang => document.documentElement.style.setProperty('--c', lang ? LANGS[lang].color : 'var(--accent)');
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
-const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-const ICON_SOUND = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const ICON_PLAY = materialIcon('play_arrow', 16);
+const ICON_SOUND = materialIcon('volume_up', 34);
 
 /* ---------- áudio ---------- */
 const audioCache = {}; let current = null; let audioVersion = 0;
@@ -170,9 +170,9 @@ function topBar() {
   return `<header class="top">
     <a class="brand" href="#/"><span class="logo" aria-hidden="true">F</span>Fala em Cena</a>
     <div class="chips">
-      <span class="chip" title="Dias seguidos estudando">🔥 ${st}</span>
-      <span class="chip hide-sm" title="Pontos de experiência">⭐ ${S.xp} XP</span>
-      <button class="icon-btn" data-act="settings" aria-label="Ajustes">⚙︎</button>
+      <span class="chip" title="Dias seguidos estudando">${materialIcon('local_fire_department')} ${st}</span>
+      <span class="chip hide-sm" title="Pontos de experiência">${materialIcon('star')} ${S.xp} XP</span>
+      <button class="icon-btn" data-act="settings" aria-label="Ajustes">${materialIcon('settings')}</button>
     </div></header>`;
 }
 
@@ -187,7 +187,7 @@ function viewLanguageList() {
     hero = `<a class="card hero" href="${nx ? `#/l/${last}/${nx.lv}/${nx.i}` : `#/c/${last}`}" style="--c:${L.color}">
       <span class="badge" style="--c:${L.color}">${L.badge}</span>
       <span class="grow"><span class="muted small">Continuar · ${L.name}</span>
-        <h2>${les ? esc(les.title) : 'Curso concluído 🎉'}</h2>
+        <h2>${les ? esc(les.title) : 'Curso concluído'}</h2>
         <span class="muted small">${les ? `${levelById(nx.lv).code} · aula ${nx.i + 1} de 6` : 'Revise para manter a fluência'}</span></span>
       <span class="btn primary" style="background:${L.color};border-color:${L.color}">${les ? 'Continuar' : 'Abrir'}</span></a>`;
   }
@@ -204,7 +204,7 @@ function viewLanguageList() {
   $app.innerHTML = `<div class="wrap">${topBar()}
     <h1>Aulas por idioma</h1>
     <p class="muted">30 aulas por idioma, com áudio gravado, exercícios e treino de pronúncia.</p>
-    <a class="btn" href="#/historia">Experimentar o modo história →</a>
+    <a class="btn" href="#/historia">Experimentar o modo história ${materialIcon('arrow_forward')}</a>
     ${hero}
     <div class="section-title"><h2>Idiomas</h2><span class="muted small">por importância no mercado de tecnologia</span></div>
     <div class="lang-list">${list}</div>
@@ -226,7 +226,7 @@ function viewCourse(lang) {
           <span class="n">Aula ${i + 1}</span><span class="t">${esc(les.title)}</span><span class="d">${esc(les.desc)}</span></a>`;
       }).join('')}</div></section>`).join('');
   $app.innerHTML = `<div class="wrap">${topBar()}
-    <a class="back" href="#/idiomas">← Todos os idiomas</a>
+    <a class="back" href="#/idiomas">${materialIcon('arrow_back')} Todos os idiomas</a>
     <div class="card course-head">
       <span class="badge" style="width:58px;height:58px;font-size:26px">${L.badge}</span>
       <div class="grow"><h1 style="margin:0">${L.name}</h1>
@@ -234,9 +234,9 @@ function viewCourse(lang) {
         <div class="bar"><i style="width:${pctOf(lang)}%"></i></div></div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-      ${nx ? `<a class="btn primary" href="#/l/${lang}/${nx.lv}/${nx.i}">▶ ${doneCount(lang) ? 'Continuar' : 'Começar'}: ${esc(levelById(nx.lv).lessons[nx.i].title)}</a>` : '<span class="chip">🎉 Curso concluído</span>'}
-      <a class="btn" href="#/historia/${lang}">Modo história →</a>
-      ${mist ? `<a class="btn" href="#/r/${lang}">↻ Revisar erros (${mist})</a>` : ''}
+      ${nx ? `<a class="btn primary" href="#/l/${lang}/${nx.lv}/${nx.i}">${materialIcon('play_arrow')} ${doneCount(lang) ? 'Continuar' : 'Começar'}: ${esc(levelById(nx.lv).lessons[nx.i].title)}</a>` : `<span class="chip">${materialIcon('celebration')} Curso concluído</span>`}
+      <a class="btn" href="#/historia/${lang}">Modo história ${materialIcon('arrow_forward')}</a>
+      ${mist ? `<a class="btn" href="#/r/${lang}">${materialIcon('replay')} Revisar erros (${mist})</a>` : ''}
     </div>
     ${levels}</div>`;
 }
@@ -265,7 +265,7 @@ function viewReview(lang) {
 
 function playerTop(pct) {
   const exitTo = `#/c/${P.lang}`;
-  return `<div class="player-top"><a class="icon-btn" href="${exitTo}" aria-label="Sair da aula" data-act="exit">✕</a>
+  return `<div class="player-top"><a class="icon-btn" href="${exitTo}" aria-label="Sair da aula" data-act="exit">${materialIcon('close')}</a>
     <div class="progress"><i style="width:${pct}%"></i></div><span class="chip">${LANGS[P.lang].badge}</span></div>`;
 }
 function stepsBar(on) {
@@ -279,14 +279,14 @@ function renderLearn() {
   $app.innerHTML = `<div class="player">${playerTop(5)}${stepsBar('learn')}
     <span class="muted small">${levelById(P.lv).code} · Aula ${P.li + 1}</span>
     <h1 style="margin-top:2px">${esc(les.title)}</h1><p class="muted" style="margin-top:0">${esc(les.desc)} Ouça cada frase e repita em voz alta.</p>
-    ${note ? `<div class="tip"><b>💡 Dica</b>${esc(note)}</div>` : ''}
+    ${note ? `<div class="tip"><b>${materialIcon('lightbulb')} Dica</b>${esc(note)}</div>` : ''}
     <div class="phrases">${items.map(({ it, key }, i) => `<div class="card phrase" data-key="${key}" tabindex="0">
       <button class="play" aria-label="Ouvir">${ICON_PLAY}</button>
       <div><div class="tgt" lang="${L.tts}">${esc(tgt(it, lang))}</div>${showRom ? `<div class="rom">${esc(rom(it, lang))}</div>` : ''}<div class="mean">${esc(mean(it, lang))}</div></div>
-      <button class="slow" data-slow="${key}" title="Ouvir devagar" aria-label="Ouvir devagar">🐢</button></div>`).join('')}</div>
-    <div style="margin-top:14px"><button class="btn" data-act="playall">▶ Ouvir todas</button></div></div>
+      <button class="slow" data-slow="${key}" title="Ouvir devagar" aria-label="Ouvir devagar">${materialIcon('slow_motion_video')}</button></div>`).join('')}</div>
+    <div style="margin-top:14px"><button class="btn" data-act="playall">${materialIcon('play_arrow')} Ouvir todas</button></div></div>
     <div class="bottom"><div class="in"><span class="grow muted small hide-sm">Dica: clique numa frase para ouvir</span>
-      <button class="btn primary" data-act="to-practice" style="min-width:180px">Praticar →</button></div></div>`;
+      <button class="btn primary" data-act="to-practice" style="min-width:180px">Praticar ${materialIcon('arrow_forward')}</button></div></div>`;
   $app.querySelectorAll('.phrase').forEach(el => {
     el.addEventListener('click', e => { if (e.target.closest('.slow')) return; play(lang, el.dataset.key, { el }); });
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(lang, el.dataset.key, { el }); } });
@@ -329,7 +329,7 @@ function renderQ() {
     const opts = shuffle([q.it, ...distractors(q, 3, it => tgt(it, lang))]);
     q.opts = opts; q.correct = opts.indexOf(q.it);
     body = `<div class="q-kind">Ouça e escolha</div>
-      <button class="big-play" data-act="replay" aria-label="Ouvir de novo">${ICON_SOUND}</button><button class="slow" data-act="replay-slow" title="Devagar">🐢</button>
+      <button class="big-play" data-act="replay" aria-label="Ouvir de novo">${ICON_SOUND}</button><button class="slow" data-act="replay-slow" title="Devagar">${materialIcon('slow_motion_video')}</button>
       <div class="options">${opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${i + 1}</span><span lang="${L.tts}">${esc(tgt(o, lang))}${showRom ? `<small>${esc(rom(o, lang))}</small>` : ''}</span></button>`).join('')}</div>`;
   } else if (q.kind === 'read') {
     const opts = shuffle([q.it, ...distractors(q, 3, it => mean(it, lang))]);
@@ -421,13 +421,13 @@ function renderSpeak(msg = '') {
     <div class="q-prompt" lang="${L.tts}">${esc(tgt(x.it, lang))}</div>
     ${S.settings.rom && L.rom ? `<div class="rom">${esc(rom(x.it, lang))}</div>` : ''}<div class="mean">${esc(mean(x.it, lang))}</div>
     <div class="mic-row">
-      <button class="mic-big" id="mic" aria-label="${recMode ? 'Gravar minha voz' : 'Falar'}">🎤</button>
+      <button class="mic-big" id="mic" aria-label="${recMode ? 'Gravar minha voz' : 'Falar'}">${materialIcon('mic')}</button>
       <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <button class="btn" data-act="speak-hear">${ICON_PLAY.replace('<svg', '<svg width="14" height="14"')} Ouvir modelo</button></div>
+      <button class="btn" data-act="speak-hear">${ICON_PLAY} Ouvir modelo</button></div>
     <div id="speakfb" class="speakfb">${msg || `<span class="muted">${recMode ? 'Toque no microfone, leia a frase e toque de novo para parar. Depois compare com o modelo.' : 'Toque no microfone e leia a frase. Eu dou uma nota para a sua pronúncia.'}</span>`}</div>
     <div class="small muted" style="margin-top:8px">${recMode ? (SR && !isBrave ? '<a href="#" data-act="speak-mode-auto">Tentar a nota automática de novo</a>' : '') : '<a href="#" data-act="speak-mode-rec">Não está funcionando? Use o modo gravação</a>'}</div></div>
     <div class="bottom"><div class="in"><span class="grow muted small hide-sm">${recMode ? 'Modo gravação: você compara e avalia.' : 'Nota automática de pronúncia.'}</span>
-      <button class="btn ghost" data-act="speak-skip">Pular</button><button class="btn primary" data-act="speak-next">Próxima →</button></div></div>`;
+      <button class="btn ghost" data-act="speak-skip">Pular</button><button class="btn primary" data-act="speak-next">Próxima ${materialIcon('arrow_forward')}</button></div></div>`;
   const micBtn = document.getElementById('mic'), meter = document.getElementById('meter'), fb = document.getElementById('speakfb');
   micBtn.addEventListener('click', () => recMode ? recordTurn(x, micBtn, meter, fb) : recognizeTurn(x, micBtn, meter, fb));
   setTimeout(() => play(lang, x.key), 250);
@@ -472,9 +472,9 @@ async function recordTurn(x, btn, meter, fb) {
     const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }));
     if (P.myRec) URL.revokeObjectURL(P.myRec); P.myRec = url;
     fb.innerHTML = `${heard ? '' : '<div class="small" style="color:var(--bad);margin-bottom:6px">O microfone captou pouco som. Se a gravação ficar muda, confira se o microfone certo está selecionado no sistema.</div>'}
-      <div class="compare"><button class="btn" data-act="hear-me">▶ Minha voz</button><button class="btn" data-act="speak-hear">▶ Modelo</button></div>
+      <div class="compare"><button class="btn" data-act="hear-me">${materialIcon('play_arrow')} Minha voz</button><button class="btn" data-act="speak-hear">${materialIcon('play_arrow')} Modelo</button></div>
       <div class="small muted" style="margin:10px 0 6px">Como ficou?</div>
-      <div class="compare"><button class="btn" data-act="self-ok">👍 Ficou parecido</button><button class="btn ghost" data-act="self-retry">↻ Gravar de novo</button></div>`;
+      <div class="compare"><button class="btn" data-act="self-ok">${materialIcon('thumb_up')} Ficou parecido</button><button class="btn ghost" data-act="self-retry">${materialIcon('replay')} Gravar de novo</button></div>`;
     new Audio(url).play().catch(() => {});
   };
   rec.start();
@@ -492,12 +492,12 @@ function finishLesson() {
   const nx = nextLesson(P.lang), wrong = P.wrongKeys.size;
   $app.innerHTML = `<div class="player">${playerTop(100)}
     <div class="result"><div class="muted">Aula concluída</div>
-      <div class="score">${score}%</div><div class="stars">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3 - stars)}</span></div>
-      <div class="chips" style="justify-content:center;flex-wrap:wrap"><span class="chip">⭐ +${xp} XP</span><span class="chip">🔥 ${S.streak} ${S.streak === 1 ? 'dia' : 'dias'}</span>${P.spoken ? `<span class="chip">🎤 ${P.spoken} frases faladas</span>` : ''}</div>
+      <div class="score">${score}%</div><div class="stars">${materialIcon('star').repeat(stars)}<span style="opacity:.25">${materialIcon('star').repeat(3 - stars)}</span></div>
+      <div class="chips" style="justify-content:center;flex-wrap:wrap"><span class="chip">${materialIcon('star')} +${xp} XP</span><span class="chip">${materialIcon('local_fire_department')} ${S.streak} ${S.streak === 1 ? 'dia' : 'dias'}</span>${P.spoken ? `<span class="chip">${materialIcon('mic')} ${P.spoken} frases faladas</span>` : ''}</div>
       <p class="muted" style="margin-top:18px">${score >= 90 ? 'Excelente! Você está pronto para a próxima.' : score >= 70 ? 'Bom trabalho! Revise os erros para fixar.' : 'Vale refazer esta aula antes de avançar.'}</p>
       <div class="result-actions">
-        ${nx ? `<a class="btn primary block" href="#/l/${P.lang}/${nx.lv}/${nx.i}">Próxima aula: ${esc(levelById(nx.lv).lessons[nx.i].title)} →</a>` : `<a class="btn primary block" href="#/c/${P.lang}">🎉 Curso concluído</a>`}
-        ${wrong ? `<a class="btn block" href="#/r/${P.lang}">↻ Revisar ${wrong} ${wrong === 1 ? 'erro' : 'erros'}</a>` : ''}
+        ${nx ? `<a class="btn primary block" href="#/l/${P.lang}/${nx.lv}/${nx.i}">Próxima aula: ${esc(levelById(nx.lv).lessons[nx.i].title)} ${materialIcon('arrow_forward')}</a>` : `<a class="btn primary block" href="#/c/${P.lang}">${materialIcon('celebration')} Curso concluído</a>`}
+        ${wrong ? `<a class="btn block" href="#/r/${P.lang}">${materialIcon('replay')} Revisar ${wrong} ${wrong === 1 ? 'erro' : 'erros'}</a>` : ''}
         <a class="btn ghost block" href="#/l/${P.lang}/${P.lv}/${P.li}">Refazer aula</a>
         <a class="btn ghost block" href="#/c/${P.lang}">Voltar ao curso</a>
       </div></div></div>`;

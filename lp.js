@@ -9,8 +9,8 @@
     n1: 'How it works', n2: 'Characters', n3: 'Languages', speak: 'I speak', speak2: 'I speak', learn: 'I want to learn', play: 'Play',
     kick: 'A game to learn languages', h1: 'Learn languages by <i>living</i> the story.',
     lead: "You are Lia, just arrived in a new country. To get through immigration, buy water or survive your first meeting, you have to speak. Click the scene, pick the line, hear every word.",
-    cta: '▶ Play episode 1', lessons: 'Quick lessons', lessons2: 'Quick lessons (Portuguese interface)', free: 'Free, in the browser. Works on phones and computers.',
-    mcue: '👆 <b>Your turn:</b> greet the shopkeeper. It\'s still morning.', msub: '<span>EN</span>Welcome to the store!',
+    gallery: 'Art gallery', cta: 'Play episode 1', lessons: 'Quick lessons', lessons2: 'Quick lessons (Portuguese interface)', free: 'Free, in the browser. Works on phones and computers.',
+    mcue: '<b>Your turn:</b> greet the shopkeeper. It\'s still morning.', msub: '<span>EN</span>Welcome to the store!',
     wk: 'Why a game', wh: 'Great in the app, stuck in real life?',
     w1: 'Plenty of people learned English through games: you had to understand the dialogue to move on, so you did. Fala em Cena uses the same idea as adventure games and <i>visual novels</i>: every scene is a real situation, and every choice is a real sentence, with audio.',
     w2: "Instead of memorizing lists, you solve problems: find the water in the fridge with labels in the local language, order a coffee to go, understand the subway attendant without subtitles.",
@@ -28,7 +28,7 @@
     ep04t: 'The subway', ep04d: 'Find the right line', ep05t: 'First day', ep05d: 'Survive the daily', ep06t: 'Lunch with the team', ep06d: 'Order and make small talk',
     lk: 'Destinations', lh: 'The same story in many languages',
     ll: "Choose where Lia moves. Voices, prices and names change with the country. The language you already speak doesn't show up here.",
-    fh: 'Lia just landed.<br><i>What will she say?</i>', fc: '▶ Start the story',
+    fh: 'Lia just landed.<br><i>What will she say?</i>', fc: 'Start the story',
     f1: 'Fala em Cena · prototype', f2: 'Synthetic macOS voices. DM Sans and Instrument Serif fonts (OFL license).',
   };
   if (UI === 'en') {

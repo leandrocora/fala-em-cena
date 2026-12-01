@@ -18,30 +18,31 @@ const EN = {
   'Temporada 1 · Primeira semana': 'Season 1 · First week', 'Trocar de destino': 'Change destination', 'Destinos': 'Destinations', 'Personagens': 'Characters',
   'Lia, Kai, Celeste e companhia': 'Lia, Kai, Celeste and friends', 'Ajustes': 'Settings', 'Legendas, velocidade e sons': 'Subtitles, speed and sound', 'Aulas rápidas': 'Quick lessons',
   '30 aulas por idioma, com exercícios': '30 lessons per language, with exercises', 'dia': 'day', 'dias': 'days', 'Sobre o jogo': 'About the game', 'Eu falo': 'I speak',
-  'A língua que você já fala some da lista de destinos': 'Your language is removed from the destinations', '← Menu': '← Menu', 'Novo destino': 'New destination',
+  'Galeria de arte': 'Art gallery', 'Cenários e personagens': 'Scenes and characters',
+  'A língua que você já fala some da lista de destinos': 'Your language is removed from the destinations', 'Menu': 'Menu', 'Novo destino': 'New destination',
   'Para onde a Lia vai se mudar?': 'Where is Lia moving to?', 'O idioma da cidade é o idioma que você vai aprender. A história é a mesma; as pessoas, as vozes e os preços mudam.': "The city's language is the language you'll learn. The story is the same; the people, voices and prices change.",
-  'episódios': 'episodes', 'Mais pedido em tech': 'Top pick in tech', 'Novo': 'New', 'Jogar de novo': 'Play again', '▶ Jogar': '▶ Play', '🔒 Termine o anterior': '🔒 Finish the previous one',
+  'episódios': 'episodes', 'Mais pedido em tech': 'Top pick in tech', 'Novo': 'New', 'Jogar de novo': 'Play again', 'Jogar': 'Play', 'Termine o anterior': 'Finish the previous one',
   'trocar': 'change', 'Primeira semana em': 'First week in', 'Elenco': 'Cast', 'Quem entra em cena': 'Who takes the stage', 'Pausar': 'Pause', 'Legendas': 'Subtitles',
-  'Frases deste episódio': 'Phrases in this episode', 'Mochila': 'Backpack', 'Episódio': 'Episode', 'Missão': 'Mission', 'Toque para continuar ▾': 'Tap to continue ▾', 'Nova missão': 'New mission',
+  'Frases deste episódio': 'Phrases in this episode', 'Mochila': 'Backpack', 'Episódio': 'Episode', 'Missão': 'Mission', 'Toque para continuar': 'Tap to continue', 'Nova missão': 'New mission',
   'Clique no cenário:': 'Click on the scene:', '(você)': '(you)', 'Ouvir': 'Listen', 'Devagar': 'Slow', 'Tradução': 'Translation', 'Desafio de escuta:': 'Listening challenge:',
   'ouça (sem legenda) e responda. Pode repetir quantas vezes quiser.': 'listen (no subtitles) and answer. Replay as often as you like.', 'Pergunta': 'Question',
-  'Escolha uma resposta e confirme.': 'Pick an answer and confirm.', 'Responder ✔': 'Answer ✔', 'Sua vez:': 'Your turn:', 'O que a Lia diz?': 'What does Lia say?',
-  'Clique numa fala para ouvir. Depois confirme.': 'Click a line to hear it. Then confirm.', 'Dizer isso ✔': 'Say this ✔', 'Ouvido afiado!': 'Sharp ears!', 'Isso mesmo!': 'Exactly!',
-  'Entendeu tudo!': 'You got it!', 'Continuar ▸': 'Continue ▸', 'Não foi isso. Ouça de novo, mais devagar.': 'Not that. Listen again, more slowly.', 'Lia pensa…': 'Lia thinks…',
+  'Escolha uma resposta e confirme.': 'Pick an answer and confirm.', 'Responder': 'Answer', 'Sua vez:': 'Your turn:', 'O que a Lia diz?': 'What does Lia say?',
+  'Clique numa fala para ouvir. Depois confirme.': 'Click a line to hear it. Then confirm.', 'Dizer isso': 'Say this', 'Ouvido afiado!': 'Sharp ears!', 'Isso mesmo!': 'Exactly!',
+  'Entendeu tudo!': 'You got it!', 'Não foi isso. Ouça de novo, mais devagar.': 'Not that. Listen again, more slowly.', 'Lia pensa…': 'Lia thinks…',
   'Vou tentar outra.': "I'll try another one.", 'Clique num item para ouvir o nome. Depois pegue.': 'Click an item to hear its name. Then take it.', 'Mostrar figuras': 'Show pictures',
-  'As etiquetas estão no idioma local.': 'The labels are in the local language.', 'Pegar ✋': 'Take ✋', 'Você pegou:': 'You took:', 'Achou!': 'Found it!', 'Esse é': "That's",
+  'As etiquetas estão no idioma local.': 'The labels are in the local language.', 'Pegar': 'Take', 'Você pegou:': 'You took:', 'Achou!': 'Found it!', 'Esse é': "That's",
   'Procure outro.': 'Try another one.', 'Episódio concluído': 'Episode complete', 'de primeira': 'first try', 'frases': 'phrases', 'Próximo episódio:': 'Next episode:',
-  'Fim da temporada 🎉': 'End of season 🎉', '📓 Rever frases': '📓 Review phrases', '↻ Jogar de novo': '↻ Play again', 'Fechar': 'Close', '📓 Frases deste episódio': '📓 Phrases in this episode',
-  'As frases aparecem aqui conforme a história avança.': 'Phrases show up here as the story goes on.', '🎒 Mochila da Lia': "🎒 Lia's backpack",
+  'Fim da temporada': 'End of season', 'Rever frases': 'Review phrases', 'Fechar': 'Close', 'Frases deste episódio': 'Phrases in this episode',
+  'As frases aparecem aqui conforme a história avança.': 'Phrases show up here as the story goes on.', 'Mochila da Lia': "Lia's backpack",
   'Os itens que você pega nas cenas ficam aqui, com o nome no idioma local.': 'Items you pick up in the scenes stay here, named in the local language.', 'Pausa': 'Paused',
   'Legendas, velocidade, sons': 'Subtitles, speed, sound', 'Recomeçar episódio': 'Restart episode', 'Menu principal': 'Main menu', 'Idioma + tradução': 'Language + translation',
   'Só o idioma (tradução num toque)': 'Language only (translation on tap)', 'Sem texto: só o áudio': 'No text: audio only', 'Legendas:': 'Subtitles:',
   'Comece com tradução. Quando ficar fácil, desligue: é o treino de “anime sem legenda”.': 'Start with translation. When it gets easy, turn it off: that\'s the “anime without subtitles” training.',
   'Velocidade da fala': 'Speech speed', 'Romanização': 'Romanization', 'Pinyin no mandarim, romaji no japonês': 'Pinyin for Mandarin, romaji for Japanese', 'Efeitos sonoros': 'Sound effects',
-  'Pronto': 'Done', '🔒 Termine o episódio anterior para liberar este.': '🔒 Finish the previous episode to unlock this one.', 'Entenda:': 'Understand:',
+  'Pronto': 'Done', 'Termine o episódio anterior para liberar este.': 'Finish the previous episode to unlock this one.', 'Entenda:': 'Understand:',
   'Geladeira': 'Fridge', 'Cardápio': 'Menu', 'Balcão': 'Counter', 'Placas': 'Signs', 'Mesa': 'Desk', 'Agente': 'Officer', 'Funcionário': 'Attendant', 'Garçom': 'Waiter',
   'Qual língua você fala?': 'Which language do you speak?', 'Ela vira a língua das legendas e sai da lista do que aprender. Dá para mudar depois no menu.': "It becomes your subtitle language and is removed from what you can learn. You can change it later in the menu.",
-  'Escolher destino →': 'Choose destination →', 'idiomas': 'languages', 'Agora:': 'Now:',
+  'Escolher destino': 'Choose destination', 'idiomas': 'languages', 'Agora:': 'Now:',
 };
 const T = s => UI === 'pt' ? s : (EN[s] || s);
 const tx = s => UI === 'pt' || !s ? s : ((ST.en && ST.en[s]) || s); // textos da história
@@ -52,12 +53,12 @@ window.addEventListener('nativechange', () => location.reload());
 const IMG = new Set(['lia', 'kai', 'celeste']); // retratos pintados disponíveis em assets/
 // cenários: imagem pintada (img) ou ilustração vetorial (svg); pontos clicáveis em % da imagem
 const SCENES = {
-  store: { img: 'assets/mercado.webp', ar: 1250 / 833, spots: { npc: { x: 85, y: 44, label: 'Kai', icon: '💬' }, fridge: { x: 49, y: 42, label: 'Geladeira', icon: '🔍' } }, who: { kai: 'npc' }, focus: 60 },
-  cafe: { img: 'assets/cafe.webp', ar: 1400 / 933, spots: { npc: { x: 83, y: 46, label: 'Kai', icon: '💬' }, friend: { x: 59, y: 44, label: 'Celeste', icon: '☕' }, menu: { x: 38, y: 55, label: 'Cardápio', icon: '🔍' }, counter: { x: 74, y: 38, label: 'Balcão', icon: '🔍' } }, who: { kai: 'npc', celeste: 'friend' }, focus: 55 },
-  airport: { svg: 'airport', ar: 16 / 9, spots: { npc: { x: 72, y: 46, label: 'Agente', icon: '💬' } }, who: { agente: 'npc' }, sprites: { npc: 'agente' }, focus: 65 },
-  metro: { svg: 'metro', ar: 16 / 9, spots: { npc: { x: 76, y: 48, label: 'Funcionário', icon: '💬' }, signs: { x: 42, y: 19, label: 'Placas', icon: '🔍' } }, who: { func: 'npc' }, sprites: { npc: 'func' }, focus: 60 },
-  office: { svg: 'office', ar: 16 / 9, spots: { npc: { x: 64, y: 46, label: 'Celeste', icon: '💬' }, desk: { x: 21, y: 58, label: 'Mesa', icon: '🔍' } }, who: { celeste: 'npc' }, sprites: { npc: 'celeste' }, focus: 45 },
-  restaurant: { svg: 'restaurant', ar: 16 / 9, spots: { npc: { x: 80, y: 46, label: 'Garçom', icon: '💬' }, menu: { x: 57, y: 35, label: 'Cardápio', icon: '🔍' } }, who: { garcom: 'npc' }, sprites: { npc: 'garcom' }, focus: 60 },
+  store: { img: 'assets/mercado.webp', ar: 1250 / 833, spots: { npc: { x: 85, y: 44, label: 'Kai', icon: 'chat_bubble' }, fridge: { x: 49, y: 42, label: 'Geladeira', icon: 'search' } }, who: { kai: 'npc' }, focus: 60 },
+  cafe: { img: 'assets/cafe.webp', ar: 1400 / 933, spots: { npc: { x: 83, y: 46, label: 'Kai', icon: 'chat_bubble' }, friend: { x: 59, y: 44, label: 'Celeste', icon: 'local_cafe' }, menu: { x: 38, y: 55, label: 'Cardápio', icon: 'search' }, counter: { x: 74, y: 38, label: 'Balcão', icon: 'search' } }, who: { kai: 'npc', celeste: 'friend' }, focus: 55 },
+  airport: { svg: 'airport', ar: 16 / 9, spots: { npc: { x: 72, y: 46, label: 'Agente', icon: 'chat_bubble' } }, who: { agente: 'npc' }, sprites: { npc: 'agente' }, focus: 65 },
+  metro: { svg: 'metro', ar: 16 / 9, spots: { npc: { x: 76, y: 48, label: 'Funcionário', icon: 'chat_bubble' }, signs: { x: 42, y: 19, label: 'Placas', icon: 'search' } }, who: { func: 'npc' }, sprites: { npc: 'func' }, focus: 60 },
+  office: { svg: 'office', ar: 16 / 9, spots: { npc: { x: 64, y: 46, label: 'Celeste', icon: 'chat_bubble' }, desk: { x: 21, y: 58, label: 'Mesa', icon: 'search' } }, who: { celeste: 'npc' }, sprites: { npc: 'celeste' }, focus: 45 },
+  restaurant: { svg: 'restaurant', ar: 16 / 9, spots: { npc: { x: 80, y: 46, label: 'Garçom', icon: 'chat_bubble' }, menu: { x: 57, y: 35, label: 'Cardápio', icon: 'search' } }, who: { garcom: 'npc' }, sprites: { npc: 'garcom' }, focus: 60 },
 };
 if (window.SCENE_ASSETS) Object.entries(window.SCENE_ASSETS).forEach(([k, v]) => Object.assign(SCENES[k], v)); // artes novas sobrescrevem
 (window.PORTRAITS || []).forEach(k => IMG.add(k));
@@ -96,14 +97,14 @@ function subOf(line, lang) {
   if (lang === NAT) return '';
   if (NAT === 'pt') return typeof line.sub === 'string' ? line.sub : (line.sub && line.sub[lang]) || line.pt;
   if (NAT === 'en') return typeof line.sub_en === 'string' ? line.sub_en : (line.sub_en && line.sub_en[lang]) || line.en;
-  return line.price ? '💰 ' + line.price[lang] : line[NAT];
+  return line.price ? line.price[lang] : line[NAT];
 }
 const meanOf = line => line[NAT] || line.pt; // significado de um item na língua da pessoa
 const CHIP = NAT.toUpperCase();
 const nameOf = (who, lang) => { const n = ST.cast[who] ? ST.cast[who].name : who; return typeof n === 'string' ? tx(n) : n[lang]; };
 const IC = {
-  sound: '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
-  play: '<svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z"/></svg>',
+  sound: materialIcon('volume_up', 18),
+  play: materialIcon('play_arrow', 14),
 };
 
 /* ---------- áudio ---------- */
@@ -156,20 +157,21 @@ function viewTitle() {
   const lang = S.lang && S.lang !== NAT ? S.lang : null, nx = lang ? nextEp(lang) : null, A = shared();
   const idx = nx ? ST.episodes.indexOf(nx) : -1;
   const items = [];
-  if (lang) items.push(nx ? [`#/e/${lang}/${nx.id}`, '▶', T('Continuar'), `Ep. ${idx + 1} · ${tx(nx.title)} · ${langName(lang)}`] : ['#/eps', '★', T('Temporada concluída'), T('Jogue de novo ou troque de destino')]);
-  else items.push([NATIVE.chosen() ? '#/destino' : '#/falo', '▶', T('Novo jogo'), T('Escolha para onde a Lia vai')]);
-  items.push(['#/eps', '🎬', T('Episódios'), lang ? `${T('Primeira semana em')} ${CITY[lang]}` : T('Temporada 1 · Primeira semana')]);
-  items.push(['#/destino', '🧳', lang ? T('Trocar de destino') : T('Destinos'), lang ? `${T('Agora:')} ${langName(lang)} · ${CITY[lang]}` : `${ORDER_L.length} ${T('idiomas')}`]);
-  items.push(['#/falo', '🗣️', `${T('Eu falo')}: ${NATIVE.label(NAT)}`, T('A língua que você já fala some da lista de destinos')]);
-  items.push(['#/elenco', '🎭', T('Personagens'), T('Lia, Kai, Celeste e companhia')]);
-  items.push(['settings', '⚙︎', T('Ajustes'), T('Legendas, velocidade e sons')]);
-  items.push(['aulas.html', '📚', T('Aulas rápidas'), T('30 aulas por idioma, com exercícios')]);
+  if (lang) items.push(nx ? [`#/e/${lang}/${nx.id}`, 'play_arrow', T('Continuar'), `Ep. ${idx + 1} · ${tx(nx.title)} · ${langName(lang)}`] : ['#/eps', 'star', T('Temporada concluída'), T('Jogue de novo ou troque de destino')]);
+  else items.push([NATIVE.chosen() ? '#/destino' : '#/falo', 'play_arrow', T('Novo jogo'), T('Escolha para onde a Lia vai')]);
+  items.push(['#/eps', 'movie', T('Episódios'), lang ? `${T('Primeira semana em')} ${CITY[lang]}` : T('Temporada 1 · Primeira semana')]);
+  items.push(['#/destino', 'luggage', lang ? T('Trocar de destino') : T('Destinos'), lang ? `${T('Agora:')} ${langName(lang)} · ${CITY[lang]}` : `${ORDER_L.length} ${T('idiomas')}`]);
+  items.push(['#/falo', 'translate', `${T('Eu falo')}: ${NATIVE.label(NAT)}`, T('A língua que você já fala some da lista de destinos')]);
+  items.push(['#/elenco', 'theater_comedy', T('Personagens'), T('Lia, Kai, Celeste e companhia')]);
+  items.push(['settings', 'settings', T('Ajustes'), T('Legendas, velocidade e sons')]);
+  items.push(['aulas.html', 'menu_book', T('Aulas rápidas'), T('30 aulas por idioma, com exercícios')]);
+  items.push(['ilustracoes.html', 'photo_library', T('Galeria de arte'), T('Cenários e personagens')]);
   screen(`<div class="title">
     <div class="title-bg">${bgImg('cafe')}</div><div class="title-shade"></div>
     <div class="title-in">
       <div class="logo"><span class="logo-k">${T('Temporada 1')}</span><h1>Fala <i>em</i> Cena</h1><p>${T('Aprenda idiomas vivendo a história.')}</p></div>
-      <nav class="menu" role="menu">${items.map(([h, ic, t, d], i) => `<a class="mi ${i === 0 ? 'hero' : ''}" role="menuitem" ${h === 'settings' ? 'href="#" data-act="settings"' : `href="${h}"`}><span class="mi-ic">${ic}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join('')}</nav>
-      <div class="title-foot"><span>⭐ ${A.xp || 0} XP</span><span>🔥 ${A.streak || 0} ${A.streak === 1 ? T('dia') : T('dias')}</span><a href="index.html">${T('Sobre o jogo')}</a></div>
+      <nav class="menu" role="menu">${items.map(([h, ic, t, d], i) => `<a class="mi ${i === 0 ? 'hero' : ''}" role="menuitem" ${h === 'settings' ? 'href="#" data-act="settings"' : `href="${h}"`}><span class="mi-ic">${materialIcon(ic)}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join('')}</nav>
+      <div class="title-foot"><span>${materialIcon('star')} ${A.xp || 0} XP</span><span>${materialIcon('local_fire_department')} ${A.streak || 0} ${A.streak === 1 ? T('dia') : T('dias')}</span><a href="index.html">${T('Sobre o jogo')}</a></div>
     </div></div>`, 'on-title');
   const first = $g.querySelector('.mi'); first && first.focus({ preventScroll: true });
 }
@@ -179,7 +181,7 @@ function viewDestino() {
   G = null;
   if (S.lang === NAT) { S.lang = null; save(); }
   screen(`<div class="pick-screen"><div class="ps-bg">${bgImg('store')}</div><div class="title-shade"></div>
-    <div class="ps-in"><div class="eps-top"><a class="back" href="#/">${T('← Menu')}</a><label class="native-pill">🗣️ ${T('Eu falo')} ${NATIVE.select()}</label></div>
+    <div class="ps-in"><div class="eps-top"><a class="back" href="#/">${materialIcon('arrow_back')} ${T('Menu')}</a><label class="native-pill">${materialIcon('translate')} ${T('Eu falo')} ${NATIVE.select()}</label></div>
       <span class="logo-k">${T('Novo destino')}</span><h2 class="ps-h">${T('Para onde a Lia vai se mudar?')}</h2>
       <p class="ps-p">${T('O idioma da cidade é o idioma que você vai aprender. A história é a mesma; as pessoas, as vozes e os preços mudam.')}</p>
       <div class="stamps">${ORDER_L.map((k, i) => { const L = LANGS[k], d = Object.keys(S.eps[k] || {}).length; return `<button class="stamp ${k === S.lang ? 'on' : ''}" data-lang="${k}" style="--c:${L.color}">
@@ -190,7 +192,7 @@ function viewDestino() {
 function viewFalo() {
   G = null;
   screen(`<div class="pick-screen"><div class="ps-bg">${bgImg('airport')}</div><div class="title-shade"></div>
-    <div class="ps-in"><a class="back" href="#/">${T('← Menu')}</a>
+    <div class="ps-in"><a class="back" href="#/">${materialIcon('arrow_back')} ${T('Menu')}</a>
       <span class="logo-k">Fala em Cena</span><h2 class="ps-h">${T('Qual língua você fala?')}</h2>
       <p class="ps-p">${T('Ela vira a língua das legendas e sai da lista do que aprender. Dá para mudar depois no menu.')}</p>
       <div class="stamps natives">${NATIVE.list.map(([c, n]) => `<button class="stamp ${c === NAT && NATIVE.chosen() ? 'on' : ''}" data-native="${c}" style="--c:${(LANGS[c] || {}).color || '#f0a43a'}"><span class="st-badge">${(LANGS[c] || {}).badge || c.toUpperCase()}</span><b>${n}</b></button>`).join('')}</div></div></div>`, 'on-menu');
@@ -207,11 +209,11 @@ function viewEps() {
     return `<a class="epc ${d ? 'done' : ''} ${open ? '' : 'locked'}" href="${open ? `#/e/${lang}/${ep.id}` : '#/eps'}" ${open ? '' : 'data-act="locked"'}>
       <span class="epc-art">${bgImg(ep.bg)}</span>
       <span class="epc-n">${String(i + 1).padStart(2, '0')}</span>
-      <span class="epc-b"><b>${esc(tx(ep.title))}</b><small>${esc(tx(ep.place))}</small><span class="epc-goal">🎯 ${esc(tx(ep.goal))}</span>
-        <span class="epc-foot">${d ? `<span class="stars">${'★'.repeat(d.stars)}<i>${'★'.repeat(3 - d.stars)}</i></span><span class="epc-act">${T('Jogar de novo')}</span>` : open ? `<span class="epc-act new">${T('▶ Jogar')}</span>` : `<span class="epc-lock">${T('🔒 Termine o anterior')}</span>`}</span></span></a>`;
+      <span class="epc-b"><b>${esc(tx(ep.title))}</b><small>${esc(tx(ep.place))}</small><span class="epc-goal">${materialIcon('track_changes')} ${esc(tx(ep.goal))}</span>
+        <span class="epc-foot">${d ? `<span class="stars">${materialIcon('star').repeat(d.stars)}<i>${materialIcon('star').repeat(3 - d.stars)}</i></span><span class="epc-act">${T('Jogar de novo')}</span>` : open ? `<span class="epc-act new">${materialIcon('play_arrow')} ${T('Jogar')}</span>` : `<span class="epc-lock">${materialIcon('lock')} ${T('Termine o anterior')}</span>`}</span></span></a>`;
   }).join('');
   screen(`<div class="eps-screen"><div class="ps-bg blur">${bgImg('cafe')}</div><div class="title-shade"></div>
-    <div class="eps-in"><div class="eps-top"><a class="back" href="#/">${T('← Menu')}</a><a class="chip-dest" href="#/destino" style="--c:${L.color}"><b>${L.badge}</b>${langName(lang)} · ${CITY[lang]} <span>${T('trocar')}</span></a></div>
+    <div class="eps-in"><div class="eps-top"><a class="back" href="#/">${materialIcon('arrow_back')} ${T('Menu')}</a><a class="chip-dest" href="#/destino" style="--c:${L.color}"><b>${L.badge}</b>${langName(lang)} · ${CITY[lang]} <span>${T('trocar')}</span></a></div>
       <span class="logo-k">${T('Temporada 1')}</span><h2 class="ps-h">${T('Primeira semana em')} ${CITY[lang]}</h2>
       <div class="epc-list">${cards}</div></div></div>`, 'on-menu');
 }
@@ -220,7 +222,7 @@ function viewEps() {
 function viewCast() {
   G = null; const lang = S.lang || ORDER_L[0];
   screen(`<div class="eps-screen"><div class="ps-bg blur">${bgImg('store')}</div><div class="title-shade"></div>
-    <div class="eps-in"><a class="back" href="#/">${T('← Menu')}</a><span class="logo-k">${T('Elenco')}</span><h2 class="ps-h">${T('Quem entra em cena')}</h2>
+    <div class="eps-in"><a class="back" href="#/">${materialIcon('arrow_back')} ${T('Menu')}</a><span class="logo-k">${T('Elenco')}</span><h2 class="ps-h">${T('Quem entra em cena')}</h2>
     <div class="cast">${Object.keys(ST.cast).map(k => `<div class="castc" style="--cc:${COLORS[k]}">${portraitHTML(k, 'cast-img')}<div><b>${esc(nameOf(k, lang))}</b><span class="role">${esc(tx(ST.cast[k].role))}</span><p>${esc(tx(ST.cast[k].bio))}</p></div></div>`).join('')}</div></div></div>`, 'on-menu');
 }
 
@@ -241,16 +243,16 @@ function viewEpisode(lang, id) {
   screen(`<div class="play">
     <div class="viewport" id="vp"><div class="stage" id="stage" style="--ar:${sc.ar}">${bgImg(ep.bg)}${sprites}<div id="spots"></div></div><div class="vignette"></div></div>
     <header class="hud">
-      <button class="hbtn" data-act="pause" aria-label="${T('Pausar')}">☰</button>
+      <button class="hbtn" data-act="pause" aria-label="${T('Pausar')}">${materialIcon('menu')}</button>
       <div class="quest" id="quest" data-act="quest"></div>
       <div class="hud-r">
         <button class="hbtn" data-act="cc" id="cc" title="${T('Legendas')}"></button>
-        <button class="hbtn" data-act="diary" title="${T('Frases deste episódio')}">📓</button>
-        <button class="hbtn bag" data-act="bag" title="${T('Mochila')}">🎒<span id="bagn">${G.bag.length}</span></button>
+        <button class="hbtn" data-act="diary" title="${T('Frases deste episódio')}" aria-label="${T('Frases deste episódio')}">${materialIcon('menu_book')}</button>
+        <button class="hbtn bag" data-act="bag" title="${T('Mochila')}" aria-label="${T('Mochila')}">${materialIcon('backpack')}<span id="bagn">${G.bag.length}</span></button>
       </div></header>
     <div class="cue" id="cue"></div>
     <div class="dock" id="dock"></div>
-    <div class="intro" id="intro"><span class="logo-k">${T('Episódio')} ${idx + 1} · ${esc(tx(ep.place))}</span><h2>${esc(tx(ep.title))}</h2><p>🎯 ${esc(tx(ep.goal))}</p></div>
+    <div class="intro" id="intro"><span class="logo-k">${T('Episódio')} ${idx + 1} · ${esc(tx(ep.place))}</span><h2>${esc(tx(ep.title))}</h2><p>${materialIcon('track_changes')} ${esc(tx(ep.goal))}</p></div>
   </div>`, 'on-play');
   ccLabel(); quest(); layout();
   setTimeout(() => { const it = document.getElementById('intro'); it && it.classList.add('out'); next(); }, 1600);
@@ -272,19 +274,19 @@ function quest() {
   const done = G.steps.filter(s => s.i < G.i || (s.i === G.i && G.stepDone)).length;
   q.innerHTML = `<div class="q-head"><span class="q-k">${T('Missão')}</span><b>${esc(tx(G.ep.goal))}</b><span class="q-n">${done}/${G.steps.length}</span></div>
     <ol class="q-list">${G.steps.map((s, k) => { const isDone = s.i < G.i || (s.i === G.i && G.stepDone), isCur = !isDone && k === curIdx;
-      return `<li class="${isDone ? 'done' : ''} ${isCur ? 'cur' : ''}"><i>${isDone ? '✓' : isCur ? '▸' : '·'}</i>${esc(s.q)}</li>`; }).join('')}</ol>`;
+      return `<li class="${isDone ? 'done' : ''} ${isCur ? 'cur' : ''}"><i>${isDone ? materialIcon('check') : isCur ? materialIcon('chevron_right') : '·'}</i>${esc(s.q)}</li>`; }).join('')}</ol>`;
 }
 function cue(text, kind = '') { const c = document.getElementById('cue'); if (!c) return; if (!text) { c.className = 'cue'; c.innerHTML = ''; return; } c.className = 'cue show ' + kind; c.innerHTML = text; }
 function showSpots(list) {
   const box = document.getElementById('spots'); if (!box) return;
   box.innerHTML = list.map(([id, p, onWho]) => `<button class="spot ${p.hot ? 'hot' : 'mark'}" data-spot="${id}" ${onWho ? `data-who="${onWho}"` : ''} style="left:${p.x}%;top:${p.y}%" aria-label="${esc(T(p.label))}">
-    <span class="ring"></span><span class="pin">${p.icon || '💬'}</span><span class="tag">${esc(T(p.label))}</span></button>`).join('');
+    <span class="ring"></span><span class="pin">${materialIcon(p.icon || 'chat_bubble')}</span><span class="tag">${esc(T(p.label))}</span></button>`).join('');
 }
 function markSpeaker(who) {
   const p = spotOf(who); const box = document.getElementById('spots'); if (!box) return;
   if (!p) { box.innerHTML = ''; return; }
   const id = G.sc.who[who];
-  showSpots([[id, { ...p, hot: false, icon: '💬' }, who]]);
+  showSpots([[id, { ...p, hot: false, icon: 'chat_bubble' }, who]]);
   focusOn(p.x);
 }
 const dock = () => document.getElementById('dock');
@@ -305,20 +307,20 @@ function stepComplete() { G.stepDone = true; quest(); }
 function bNarr(b) {
   showSpots([]); cue('');
   dock().className = 'dock narr';
-  dock().innerHTML = `<div class="dlg narr"><p>${esc(tx(b.pt))}</p><span class="cont">${T('Toque para continuar ▾')}</span></div>`;
+  dock().innerHTML = `<div class="dlg narr"><p>${esc(tx(b.pt))}</p><span class="cont">${T('Toque para continuar')} ${materialIcon('expand_more')}</span></div>`;
   G.advance = true;
 }
 function bMission(b) {
   sfx.quest(); cue('');
   dock().className = 'dock';
-  dock().innerHTML = `<div class="dlg missionc"><span class="logo-k">${T('Nova missão')}</span><p>${esc(tx(b.pt))}</p><span class="cont">${T('Toque para continuar ▾')}</span></div>`;
+  dock().innerHTML = `<div class="dlg missionc"><span class="logo-k">${T('Nova missão')}</span><p>${esc(tx(b.pt))}</p><span class="cont">${T('Toque para continuar')} ${materialIcon('expand_more')}</span></div>`;
   G.advance = true;
 }
 /* clicar no cenário para ir até alguém ou algo */
 function bGoto(b) {
   const p = G.sc.spots[b.spot];
   dock().className = 'dock hidden'; dock().innerHTML = '';
-  cue(`<span class="cue-ic">👆</span><span><b>${T('Clique no cenário:')}</b> ${esc(tx(b.q))}</span>`, 'act');
+  cue(`<span class="cue-ic">${materialIcon('touch_app')}</span><span><b>${T('Clique no cenário:')}</b> ${esc(tx(b.q))}</span>`, 'act');
   if (!p) { G.advance = true; return; }
   focusOn(p.x);
   showSpots([[b.spot, { ...p, hot: true }]]);
@@ -337,7 +339,7 @@ function speakerBox(who, line, { hidden = false, tools = true } = {}) {
       <div class="tl ${showT ? '' : 'masked'}" lang="${LANGS[lang].tts}" id="tl" data-full="${esc(tgt(line, lang))}">${showT ? '' : '<span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>'}</div>
       ${showT && rom ? `<div class="rm">${esc(rom)}</div>` : ''}
       ${showSub ? `<div class="tr"><span class="chip-pt">${CHIP}</span>${esc(sub)}</div>` : ''}
-      ${tools ? `<div class="tools"><button class="tool" data-act="replay">${IC.sound}<span>${T('Ouvir')}</span></button><button class="tool" data-act="slow">🐢<span>${T('Devagar')}</span></button>${!hidden && cc !== 'both' && sub ? `<button class="tool" data-act="reveal">${CHIP}<span>${T('Tradução')}</span></button>` : ''}</div>` : ''}
+      ${tools ? `<div class="tools"><button class="tool" data-act="replay">${IC.sound}<span>${T('Ouvir')}</span></button><button class="tool" data-act="slow">${materialIcon('slow_motion_video')}<span>${T('Devagar')}</span></button>${!hidden && cc !== 'both' && sub ? `<button class="tool" data-act="reveal">${CHIP}<span>${T('Tradução')}</span></button>` : ''}</div>` : ''}
     </div>`;
 }
 function typeIn() {
@@ -351,7 +353,7 @@ function bSay(b) {
   G.cur = { who: b.who, line: b.line };
   G.used.push({ who: b.who, line: b.line });
   dock().className = 'dock';
-  dock().innerHTML = `<div class="dlg">${speakerBox(b.who, b.line)}<span class="cont">${T('Toque para continuar ▾')}</span></div>`;
+  dock().innerHTML = `<div class="dlg">${speakerBox(b.who, b.line)}<span class="cont">${T('Toque para continuar')} ${materialIcon('expand_more')}</span></div>`;
   typeIn(); say(b.line, { who: b.who });
   G.advance = true;
 }
@@ -360,12 +362,12 @@ function bListen(b) {
   G.cur = { who: b.who, line: b.line };
   G.used.push({ who: b.who, line: b.line });
   G.opts = shuffle(b.opts.map((t, i) => ({ t, ok: i === b.ok })));
-  cue(`<span class="cue-ic">🎧</span><span><b>${T('Desafio de escuta:')}</b> ${T('ouça (sem legenda) e responda. Pode repetir quantas vezes quiser.')}</span>`);
+  cue(`<span class="cue-ic">${materialIcon('headphones')}</span><span><b>${T('Desafio de escuta:')}</b> ${T('ouça (sem legenda) e responda. Pode repetir quantas vezes quiser.')}</span>`);
   dock().className = 'dock';
   dock().innerHTML = `<div class="dlg">${speakerBox(b.who, b.line, { hidden: true })}</div>
     <div class="choices"><div class="ch-q"><span class="ch-k">${T('Pergunta')}</span>${esc(tx(b.q))}</div>
       ${G.opts.map((o, i) => `<button class="opt" data-oi="${i}"><span class="k">${i + 1}</span><span class="ot">${esc(tx(o.t))}</span></button>`).join('')}
-      <div class="ch-foot"><span class="hint">${T('Escolha uma resposta e confirme.')}</span><button class="confirm" data-act="confirm" disabled>${T('Responder ✔')}</button></div></div>`;
+      <div class="ch-foot"><span class="hint">${T('Escolha uma resposta e confirme.')}</span><button class="confirm" data-act="confirm" disabled>${T('Responder')} ${materialIcon('check')}</button></div></div>`;
   setTimeout(() => say(b.line, { who: b.who }), 350);
 }
 function bChoice(b) {
@@ -374,12 +376,12 @@ function bChoice(b) {
   const last = G.used.length ? G.used[G.used.length - 1] : null;
   const talker = (last && last.who !== 'lia' && last.who) || (G.ep.beats.slice(G.i).find(x => x.who) || {}).who;
   if (talker) markSpeaker(talker); else showSpots([]);
-  cue(`<span class="cue-ic">🗨️</span><span><b>${T('Sua vez:')}</b> ${esc(tx(b.q))}</span>`, 'act');
+  cue(`<span class="cue-ic">${materialIcon('chat_bubble')}</span><span><b>${T('Sua vez:')}</b> ${esc(tx(b.q))}</span>`, 'act');
   dock().className = 'dock';
-  dock().innerHTML = `${last && last.who !== 'lia' ? `<div class="dlg mini-dlg">${speakerBox(last.who, last.line, { tools: false })}<button class="tool sm" data-act="replay-last">${IC.sound}</button></div>` : ''}
+  dock().innerHTML = `${last && last.who !== 'lia' ? `<div class="dlg mini-dlg">${speakerBox(last.who, last.line, { tools: false })}<button class="tool sm" data-act="replay-last" aria-label="${T('Ouvir')}">${IC.sound}</button></div>` : ''}
     <div class="choices"><div class="ch-q"><span class="ch-k">${T('O que a Lia diz?')}</span>${esc(tx(b.q))}</div><div id="think"></div>
       ${G.opts.map((o, i) => `<button class="opt say-opt" data-oi="${i}"><span class="k">${i + 1}</span><span class="ot"><span lang="${LANGS[lang].tts}">${esc(tgt(o.line, lang))}</span>${romOf(o.line, lang) ? `<small>${esc(romOf(o.line, lang))}</small>` : ''}<em class="ox"></em></span><span class="pl">${IC.sound}</span></button>`).join('')}
-      <div class="ch-foot"><span class="hint">${T('Clique numa fala para ouvir. Depois confirme.')}</span><button class="confirm" data-act="confirm" disabled>${T('Dizer isso ✔')}</button></div></div>`;
+      <div class="ch-foot"><span class="hint">${T('Clique numa fala para ouvir. Depois confirme.')}</span><button class="confirm" data-act="confirm" disabled>${T('Dizer isso')} ${materialIcon('check')}</button></div></div>`;
   const tl = document.getElementById('tl'); if (tl && !tl.classList.contains('masked')) tl.textContent = tl.dataset.full;
 }
 function selectOpt(i) {
@@ -400,7 +402,7 @@ function confirmOpt() {
       G.locked = true; sfx.ok(); btn.classList.add('right'); dock().querySelectorAll('.opt').forEach(x => x.disabled = true);
       dock().querySelector('.dlg').innerHTML = speakerBox(b.who, b.line);
       const tl = document.getElementById('tl'); tl.classList.remove('masked'); tl.textContent = tl.dataset.full;
-      dock().querySelector('.ch-foot').innerHTML = `<span class="good">${T(pick(['Ouvido afiado!', 'Isso mesmo!', 'Entendeu tudo!']))}</span><button class="confirm" data-act="next">${T('Continuar ▸')}</button>`;
+      dock().querySelector('.ch-foot').innerHTML = `<span class="good">${T(pick(['Ouvido afiado!', 'Isso mesmo!', 'Entendeu tudo!']))}</span><button class="confirm" data-act="next">${T('Continuar')} ${materialIcon('chevron_right')}</button>`;
       stepComplete(); say(b.line, { who: b.who });
     } else {
       sfx.bad(); btn.classList.remove('sel'); btn.classList.add('wrong', 'shake'); btn.disabled = true; G.sel = null; dock().querySelector('.confirm').disabled = true;
@@ -417,7 +419,7 @@ function confirmOpt() {
     G.used.push({ who: 'lia', line: o.line }); stepComplete();
     const sp = G.last; reactSpot('happy');
     setTimeout(() => {
-      dock().innerHTML = `<div class="dlg you">${speakerBox('lia', o.line)}<span class="cont">${T('Toque para continuar ▾')}</span></div>`;
+      dock().innerHTML = `<div class="dlg you">${speakerBox('lia', o.line)}<span class="cont">${T('Toque para continuar')} ${materialIcon('expand_more')}</span></div>`;
       typeIn(); G.advance = true;
     }, 500);
     say(o.line, { who: 'lia' });
@@ -436,7 +438,7 @@ function reactSpot(kind) {
 function bPick(b) {
   const p = G.sc.spots[b.spot];
   dock().className = 'dock hidden'; dock().innerHTML = '';
-  cue(`<span class="cue-ic">👆</span><span><b>${T('Clique no cenário:')}</b> ${esc(p ? T(p.label) : '')}. ${esc(tx(b.q))}</span>`, 'act');
+  cue(`<span class="cue-ic">${materialIcon('touch_app')}</span><span><b>${T('Clique no cenário:')}</b> ${esc(p ? T(p.label) : '')}. ${esc(tx(b.q))}</span>`, 'act');
   if (!p) return openCloseup(b);
   focusOn(p.x); showSpots([[b.spot, { ...p, hot: true }]]);
 }
@@ -444,12 +446,12 @@ function openCloseup(b) {
   const lang = G.lang, p = G.sc.spots[b.spot] || { x: 50, y: 50, label: '' };
   G.closeup = true; G.items = shuffle(b.items.map(it => ({ ...it }))); G.sel = null; G.peek = false;
   showSpots([]);
-  cue(`<span class="cue-ic">🔍</span><span><b>${esc(tx(b.q))}</b> ${T('Clique num item para ouvir o nome. Depois pegue.')}</span>`, 'act');
+  cue(`<span class="cue-ic">${materialIcon('search')}</span><span><b>${esc(tx(b.q))}</b> ${T('Clique num item para ouvir o nome. Depois pegue.')}</span>`, 'act');
   const zoom = G.sc.img ? `background-image:url(${G.sc.img});background-position:${p.x}% ${p.y}%` : '';
   dock().className = 'dock';
-  dock().innerHTML = `<div class="closeup" style="${zoom}"><div class="cu-head"><span class="logo-k">${esc(T(p.label))}</span><button class="tool sm" data-act="peek">💡<span>${T('Mostrar figuras')}</span></button></div>
+  dock().innerHTML = `<div class="closeup" style="${zoom}"><div class="cu-head"><span class="logo-k">${esc(T(p.label))}</span><button class="tool sm" data-act="peek">${materialIcon('lightbulb')}<span>${T('Mostrar figuras')}</span></button></div>
     <div class="shelf">${G.items.map((it, i) => `<button class="item" data-ii="${i}"><span class="em">${it.e}</span><span class="lbl" lang="${LANGS[lang].tts}">${esc(tgt(it.line, lang))}</span>${romOf(it.line, lang) ? `<small>${esc(romOf(it.line, lang))}</small>` : ''}<span class="ipl">${IC.sound}</span></button>`).join('')}</div>
-    <div class="ch-foot"><span class="hint" id="cuhint">${T('As etiquetas estão no idioma local.')}</span><button class="confirm" data-act="take" disabled>${T('Pegar ✋')}</button></div></div>`;
+    <div class="ch-foot"><span class="hint" id="cuhint">${T('As etiquetas estão no idioma local.')}</span><button class="confirm" data-act="take" disabled>${T('Pegar')} ${materialIcon('front_hand')}</button></div></div>`;
 }
 function selectItem(i) {
   if (G.locked) return;
@@ -468,8 +470,8 @@ function takeItem() {
     const label = `${it.e} ${tgt(it.line, lang)}`;
     G.bag.push(label); document.getElementById('bagn').textContent = G.bag.length;
     const bag = document.querySelector('.hbtn.bag'); bag.classList.remove('pop'); void bag.offsetWidth; bag.classList.add('pop');
-    toast(`🎒 ${T('Você pegou:')} <b>${esc(tgt(it.line, lang))}</b> (${esc(meanOf(it.line))})`, 'item');
-    dock().querySelector('.ch-foot').innerHTML = `<span class="good">${T('Achou!')} ${esc(tgt(it.line, lang))} = ${esc(meanOf(it.line))}</span><button class="confirm" data-act="next">${T('Continuar ▸')}</button>`;
+    toast(`${materialIcon('backpack')} ${T('Você pegou:')} <b>${esc(tgt(it.line, lang))}</b> (${esc(meanOf(it.line))})`, 'item');
+    dock().querySelector('.ch-foot').innerHTML = `<span class="good">${T('Achou!')} ${esc(tgt(it.line, lang))} = ${esc(meanOf(it.line))}</span><button class="confirm" data-act="next">${T('Continuar')} ${materialIcon('chevron_right')}</button>`;
     G.closeup = false;
   } else {
     sfx.bad(); btn.classList.remove('sel'); btn.classList.add('wrong', 'shake'); btn.disabled = true; G.sel = null; dock().querySelector('[data-act="take"]').disabled = true;
@@ -489,16 +491,16 @@ function finish() {
   const phrases = G.used.length;
   dock().className = 'dock end';
   dock().innerHTML = `<div class="endc"><div class="stampc">${T('Episódio concluído')}</div><h2>${esc(tx(G.ep.title))}</h2>
-    <div class="r-stars">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></div>
-    <div class="r-chips"><span>🎯 ${pct}% ${T('de primeira')}</span><span>⭐ +${xp} XP</span><span>🗣️ ${phrases} ${T('frases')}</span><span>🔥 ${A.streak} ${A.streak === 1 ? T('dia') : T('dias')}</span></div>
-    <div class="r-actions">${nx ? `<a class="confirm big" href="#/e/${G.lang}/${nx.id}">${T('Próximo episódio:')} ${esc(tx(nx.title))} ▸</a>` : `<a class="confirm big" href="#/eps">${T('Fim da temporada 🎉')}</a>`}
-      <div class="r-row"><button class="ghost" data-act="diary">${T('📓 Rever frases')}</button><a class="ghost" href="#/e/${G.lang}/${G.ep.id}?${Date.now()}">${T('↻ Jogar de novo')}</a><a class="ghost" href="#/eps">${T('Episódios')}</a></div></div></div>`;
+    <div class="r-stars">${materialIcon('star').repeat(stars)}<i>${materialIcon('star').repeat(3 - stars)}</i></div>
+    <div class="r-chips"><span>${materialIcon('track_changes')} ${pct}% ${T('de primeira')}</span><span>${materialIcon('star')} +${xp} XP</span><span>${materialIcon('translate')} ${phrases} ${T('frases')}</span><span>${materialIcon('local_fire_department')} ${A.streak} ${A.streak === 1 ? T('dia') : T('dias')}</span></div>
+    <div class="r-actions">${nx ? `<a class="confirm big" href="#/e/${G.lang}/${nx.id}">${T('Próximo episódio:')} ${esc(tx(nx.title))} ${materialIcon('chevron_right')}</a>` : `<a class="confirm big" href="#/eps">${T('Fim da temporada')} ${materialIcon('celebration')}</a>`}
+      <div class="r-row"><button class="ghost" data-act="diary">${materialIcon('menu_book')} ${T('Rever frases')}</button><a class="ghost" href="#/e/${G.lang}/${G.ep.id}?${Date.now()}">${materialIcon('replay')} ${T('Jogar de novo')}</a><a class="ghost" href="#/eps">${T('Episódios')}</a></div></div></div>`;
 }
 
 /* ---------- painéis ---------- */
 function sheet(title, body, cls = '') {
   const bg = document.createElement('div'); bg.className = 'sheet-bg';
-  bg.innerHTML = `<div class="sheet ${cls}" role="dialog" aria-label="${esc(title)}"><div class="sh-h"><h2>${title}</h2><button class="hbtn" data-close aria-label="${T('Fechar')}">✕</button></div>${body}</div>`;
+  bg.innerHTML = `<div class="sheet ${cls}" role="dialog" aria-label="${esc(title)}"><div class="sh-h"><h2>${title}</h2><button class="hbtn" data-close aria-label="${T('Fechar')}">${materialIcon('close')}</button></div>${body}</div>`;
   document.body.appendChild(bg);
   const close = () => { bg.remove(); };
   bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-close]')) close(); });
@@ -507,30 +509,30 @@ function sheet(title, body, cls = '') {
 function openDiary() {
   const rows = G.used.filter((u, i, a) => a.findIndex(x => x.line === u.line) === i);
   const lang = G.lang;
-  const sh = sheet(T('📓 Frases deste episódio'), rows.length ? `<div class="diary">${rows.map((r, i) => `<button class="drow" data-di="${i}"><span class="dw" style="--nc:${COLORS[r.who]}">${r.e || esc(nameOf(r.who, lang))}</span><span class="dt"><b lang="${LANGS[lang].tts}">${esc(tgt(r.line, lang))}</b>${romOf(r.line, lang) ? `<small>${esc(romOf(r.line, lang))}</small>` : ''}${subOf(r.line, lang) ? `<span>${esc(r.e ? meanOf(r.line) : subOf(r.line, lang))}</span>` : ''}</span><span class="dp">${IC.sound}</span></button>`).join('')}</div>` : `<p class="muted">${T('As frases aparecem aqui conforme a história avança.')}</p>`);
+  const sh = sheet(T('Frases deste episódio'), rows.length ? `<div class="diary">${rows.map((r, i) => `<button class="drow" data-di="${i}"><span class="dw" style="--nc:${COLORS[r.who]}">${r.e || esc(nameOf(r.who, lang))}</span><span class="dt"><b lang="${LANGS[lang].tts}">${esc(tgt(r.line, lang))}</b>${romOf(r.line, lang) ? `<small>${esc(romOf(r.line, lang))}</small>` : ''}${subOf(r.line, lang) ? `<span>${esc(r.e ? meanOf(r.line) : subOf(r.line, lang))}</span>` : ''}</span><span class="dp">${IC.sound}</span></button>`).join('')}</div>` : `<p class="muted">${T('As frases aparecem aqui conforme a história avança.')}</p>`);
   sh.bg.querySelectorAll('.drow').forEach(b => b.onclick = () => { const r = rows[+b.dataset.di]; say(r.line, { who: r.who, el: b }); });
 }
 function openBag() {
-  sheet(T('🎒 Mochila da Lia'), `<div class="bag-grid">${G.bag.map(x => `<div class="bag-it">${esc(x)}</div>`).join('')}</div><p class="muted small">${T('Os itens que você pega nas cenas ficam aqui, com o nome no idioma local.')}</p>`);
+  sheet(T('Mochila da Lia'), `<div class="bag-grid">${G.bag.map(x => `<div class="bag-it">${esc(x)}</div>`).join('')}</div><p class="muted small">${T('Os itens que você pega nas cenas ficam aqui, com o nome no idioma local.')}</p>`);
 }
 function openPause() {
   const sh = sheet(T('Pausa'), `<div class="pause">
-    <button class="mi" data-p="resume"><span class="mi-ic">▶</span><span><b>${T('Continuar')}</b></span></button>
-    <button class="mi" data-p="settings"><span class="mi-ic">⚙︎</span><span><b>${T('Ajustes')}</b><small>${T('Legendas, velocidade, sons')}</small></span></button>
-    <button class="mi" data-p="restart"><span class="mi-ic">↻</span><span><b>${T('Recomeçar episódio')}</b></span></button>
-    <button class="mi" data-p="eps"><span class="mi-ic">🎬</span><span><b>${T('Episódios')}</b></span></button>
-    <button class="mi" data-p="menu"><span class="mi-ic">🏠</span><span><b>${T('Menu principal')}</b></span></button></div>`);
+    <button class="mi" data-p="resume"><span class="mi-ic">${materialIcon('play_arrow')}</span><span><b>${T('Continuar')}</b></span></button>
+    <button class="mi" data-p="settings"><span class="mi-ic">${materialIcon('settings')}</span><span><b>${T('Ajustes')}</b><small>${T('Legendas, velocidade, sons')}</small></span></button>
+    <button class="mi" data-p="restart"><span class="mi-ic">${materialIcon('replay')}</span><span><b>${T('Recomeçar episódio')}</b></span></button>
+    <button class="mi" data-p="eps"><span class="mi-ic">${materialIcon('movie')}</span><span><b>${T('Episódios')}</b></span></button>
+    <button class="mi" data-p="menu"><span class="mi-ic">${materialIcon('home')}</span><span><b>${T('Menu principal')}</b></span></button></div>`);
   sh.bg.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
     const a = b.dataset.p; sh.close();
     if (a === 'settings') openSettings(); else if (a === 'restart') { location.hash = `#/e/${G.lang}/${G.ep.id}?${Date.now()}`; } else if (a === 'eps') go('#/eps'); else if (a === 'menu') go('#/');
   });
 }
-const CCS = { both: ['CC', T('Idioma + tradução') + ' (' + NATIVE.label(NAT) + ')'], target: ['文A', T('Só o idioma (tradução num toque)')], none: ['🎧', T('Sem texto: só o áudio')] };
-function ccLabel() { const b = document.getElementById('cc'); if (b) { b.textContent = CCS[S.settings.cc][0]; b.title = T('Legendas:') + ' ' + CCS[S.settings.cc][1]; } }
+const CCS = { both: ['closed_caption', T('Idioma + tradução') + ' (' + NATIVE.label(NAT) + ')'], target: ['translate', T('Só o idioma (tradução num toque)')], none: ['headphones', T('Sem texto: só o áudio')] };
+function ccLabel() { const b = document.getElementById('cc'); if (b) { b.innerHTML = materialIcon(CCS[S.settings.cc][0]); b.title = T('Legendas:') + ' ' + CCS[S.settings.cc][1]; b.setAttribute('aria-label', b.title); } }
 function openSettings() {
   const s = S.settings;
   const sh = sheet(T('Ajustes'), `
-    <div class="row col"><span>${T('Legendas')} · ${T('Eu falo')} ${NATIVE.select()}</span><div class="seg">${Object.entries(CCS).map(([k, [ic, t]]) => `<button data-cc="${k}" class="${s.cc === k ? 'on' : ''}"><b>${ic}</b>${t}</button>`).join('')}</div>
+    <div class="row col"><span>${T('Legendas')} · ${T('Eu falo')} ${NATIVE.select()}</span><div class="seg">${Object.entries(CCS).map(([k, [ic, t]]) => `<button data-cc="${k}" class="${s.cc === k ? 'on' : ''}"><b>${materialIcon(ic)}</b>${t}</button>`).join('')}</div>
       <small class="muted">${T('Comece com tradução. Quando ficar fácil, desligue: é o treino de “anime sem legenda”.')}</small></div>
     <div class="row"><span>${T('Velocidade da fala')}<br><small class="muted" id="rv">${s.rate.toFixed(2)}×</small></span><input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="${s.rate}"></div>
     <div class="row"><span>${T('Romanização')}<br><small class="muted">${T('Pinyin no mandarim, romaji no japonês')}</small></span><input type="checkbox" class="switch" id="rom" ${s.rom ? 'checked' : ''}></div>
@@ -552,14 +554,14 @@ document.addEventListener('click', e => {
   const itb = t.closest('.item'); if (itb && G) return selectItem(+itb.dataset.ii);
   const a = t.closest('[data-act]'); const act = a && a.dataset.act;
   if (act === 'settings') { e.preventDefault(); return openSettings(); }
-  if (act === 'locked') { e.preventDefault(); return toast(T('🔒 Termine o episódio anterior para liberar este.')); }
+  if (act === 'locked') { e.preventDefault(); return toast(`${materialIcon('lock')} ${T('Termine o episódio anterior para liberar este.')}`); }
   if (!G) return;
   if (act === 'pause') return openPause();
   if (act === 'diary') return openDiary();
   if (act === 'bag') return openBag();
   if (act === 'quest') { a.classList.toggle('open'); return; }
   if (act === 'cc') { const ks = Object.keys(CCS); S.settings.cc = ks[(ks.indexOf(S.settings.cc) + 1) % 3]; save(); ccLabel(); toast(T('Legendas:') + ' ' + CCS[S.settings.cc][1]);
-    if (G.beat && G.beat.t === 's' && G.advance) { dock().querySelector('.dlg').innerHTML = speakerBox(G.beat.who, G.beat.line) + `<span class="cont">${T('Toque para continuar ▾')}</span>`; const tl = document.getElementById('tl'); if (tl && !tl.classList.contains('masked')) tl.textContent = tl.dataset.full; }
+    if (G.beat && G.beat.t === 's' && G.advance) { dock().querySelector('.dlg').innerHTML = speakerBox(G.beat.who, G.beat.line) + `<span class="cont">${T('Toque para continuar')} ${materialIcon('expand_more')}</span>`; const tl = document.getElementById('tl'); if (tl && !tl.classList.contains('masked')) tl.textContent = tl.dataset.full; }
     return; }
   if (act === 'replay' || act === 'slow') { const d = a.closest('.dlg'); const you = d && d.classList.contains('you'); const src = you ? G.used[G.used.length - 1] : G.cur; return src && say(src.line, { who: src.who, slow: act === 'slow' }); }
   if (act === 'replay-last') { const l = [...G.used].reverse().find(u => u.who !== 'lia'); return l && say(l.line, { who: l.who }); }

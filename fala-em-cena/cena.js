@@ -2,10 +2,10 @@
 window.createSceneViews = function ({ app, languages, order, state, save, escape, play, stopAudio, loadAudio, curriculum }) {
   const asset = name => `assets/cena/${name}.webp`;
   const brand = 'Fala em Cena';
-  const mark = `<span class="scene-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6.5h14v9H11l-4 3v-3H5z" stroke-linejoin="round"/><path d="M8 10h8m-8 2.5h5" stroke-linecap="round"/></svg></span>`;
+  const mark = `<span class="scene-mark">${materialIcon('chat_bubble', 20)}</span>`;
   const wordmark = `<a class="scene-wordmark" href="#/">${mark}${brand}</a>`;
-  const speaker = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9h4l4-4v14l-4-4H4zM16 9a5 5 0 0 1 0 6m3-8a8 8 0 0 1 0 10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const arrow = '<span aria-hidden="true">↗</span>';
+  const speaker = materialIcon('volume_up', 17);
+  const arrow = materialIcon('open_in_new');
   const cast = {
     lia: { name: 'Lia', intro: 'Designer recém-chegada. É ela quem você ajuda a encontrar as palavras certas.' },
     kai: { name: 'Kai', intro: 'Divide o tempo entre o mercadinho e o café da esquina. Conhece todo mundo no bairro.' },
@@ -26,7 +26,7 @@ window.createSceneViews = function ({ app, languages, order, state, save, escape
             <p class="scene-overline">Idiomas em situações reais</p>
             <h1>Aprenda idiomas.<em>Entre na história.</em></h1>
             <p class="scene-lead">O que você diria no café, na rua ou numa reunião? Acompanhe os personagens, escute as conversas e escolha suas falas para seguir em frente.</p>
-            <div class="scene-actions"><a class="scene-action" href="${start}">${saved ? 'Continuar minha história' : 'Começar a história'} <span aria-hidden="true">→</span></a><a class="scene-link" href="#/idiomas">Ver aulas por tema</a></div>
+            <div class="scene-actions"><a class="scene-action" href="${start}">${saved ? 'Continuar minha história' : 'Começar a história'} ${materialIcon('arrow_forward')}</a><a class="scene-link" href="#/idiomas">Ver aulas por tema</a></div>
           </div>
           <figure class="scene-art">
             <img src="${asset('cafe')}" alt="Lia e Celeste conversam com Kai em um café, enquanto um bonde passa ao fundo" width="1400" height="933" fetchpriority="high">
@@ -38,7 +38,7 @@ window.createSceneViews = function ({ app, languages, order, state, save, escape
           <div class="scene-cast">${Object.entries(cast).map(([id, person]) => `<article class="scene-person"><img src="${asset(id)}" alt="" width="76" height="76" loading="lazy"><div><h3>${person.name}</h3><p>${person.intro}</p></div></article>`).join('')}</div>
         </section>
       </main>
-      <footer class="scene-footer"><div class="scene-shell">${wordmark}<a class="scene-link" href="#/historia">Escolher uma história <span aria-hidden="true">→</span></a></div></footer>
+      <footer class="scene-footer"><div class="scene-shell">${wordmark}<a class="scene-link" href="#/historia">Escolher uma história ${materialIcon('arrow_forward')}</a></div></footer>
     </div>`;
   };
 
@@ -84,7 +84,7 @@ window.createSceneViews = function ({ app, languages, order, state, save, escape
     frame(`<section class="scene-directory"><p class="scene-overline">Modo história</p>
       <h1>Uma cidade, muitas conversas</h1><p class="scene-lead">Acompanhe Lia da chegada ao bairro até a apresentação do seu projeto. Escolha o idioma para começar.</p>
       <div class="scene-language-form"><label for="scene-language">Idioma da história</label><select id="scene-language">${order.map(id => `<option value="${id}" ${id === lang ? 'selected' : ''}>${escape(languages[id].name)}</option>`).join('')}</select>
-      ${resume ? `<a class="scene-action" href="${path(lang, resume.id)}">${session?.last ? 'Continuar a história' : 'Jogar a primeira cena'} →</a>` : '<span>Você completou todas as cenas.</span>'}</div>
+      ${resume ? `<a class="scene-action" href="${path(lang, resume.id)}">${session?.last ? 'Continuar a história' : 'Jogar a primeira cena'} ${materialIcon('arrow_forward')}</a>` : '<span>Você completou todas as cenas.</span>'}</div>
       <section class="scene-group"><h2>Antes do primeiro encontro</h2><ul class="scene-chapters">${link(chapters[0])}</ul></section>
       ${groups.map(group => `<section class="scene-group"><h2>${escape(group.title)}</h2><p>${escape(group.intro)}</p><ul class="scene-chapters">${group.chapters.map(link).join('')}</ul></section>`).join('')}
       </section>`);
@@ -127,7 +127,7 @@ window.createSceneViews = function ({ app, languages, order, state, save, escape
   const translation = (entry, lang) => `<details class="scene-tip"><summary>Ver significado</summary><p>${plain(entry, lang)} ${pronunciation(entry, lang)}<br>${escape(lexical(entry, lang))}</p></details>`;
   const beatCounter = (actual, total) => `<div class="scene-beat"><span>Parte ${actual} de ${total}</span><progress value="${actual}" max="${total}" aria-label="Progresso da cena"></progress></div>`;
   const voiceLine = (id, lang, label = 'Ouvir Kai') => `<div class="scene-cue"><strong>Kai</strong>${audioButton('market-audio', id, label)}</div>${translation(market[id], lang)}`;
-  const lessonNotes = (chapter, lesson, lang) => `<details class="scene-panel scene-notes"><summary>Caderno da cena</summary><p>${escape(lesson.notes[lang] || '')}</p><ul>${lesson.items.map((entry, i) => `<li><div>${plain(entry, lang)}${pronunciation(entry, lang)}<small>${escape(lexical(entry, lang))}</small></div>${audioButton('scene-audio', i)}</li>`).join('')}</ul><a class="scene-link" href="#/l/${lang}/${chapter.level}/${chapter.index}">Abrir a prática completa desta aula →</a></details>`;
+  const lessonNotes = (chapter, lesson, lang) => `<details class="scene-panel scene-notes"><summary>Caderno da cena</summary><p>${escape(lesson.notes[lang] || '')}</p><ul>${lesson.items.map((entry, i) => `<li><div>${plain(entry, lang)}${pronunciation(entry, lang)}<small>${escape(lexical(entry, lang))}</small></div>${audioButton('scene-audio', i)}</li>`).join('')}</ul><a class="scene-link" href="#/l/${lang}/${chapter.level}/${chapter.index}">Abrir a prática completa desta aula ${materialIcon('arrow_forward')}</a></details>`;
   const marketArt = () => `<figure class="scene-market-art"><img src="${asset('mercado')}" width="1250" height="833" alt="Lia entra no mercadinho. À esquerda há bebidas e maçãs. Kai está no caixa à direita."></figure>`;
 
   function complete(lang, chapter, saved, ending) {
@@ -136,7 +136,7 @@ window.createSceneViews = function ({ app, languages, order, state, save, escape
     save();
     const next = nextChapter(chapter.id);
     return `<section class="scene-panel scene-completed"><p class="scene-overline">Cena concluída</p><h2 tabindex="-1" data-scene-focus>${chapter.id === 'mercado' ? 'Água comprada!' : 'Até a próxima cena'}</h2><p>${escape(ending)}</p>${chapter.id === 'mercado' ? voiceLine('goodbye', lang) : ''}
-      <div class="scene-actions">${next ? `<a class="scene-action" href="${path(lang, next.id)}">Próxima cena →</a>` : `<a class="scene-action" href="${dir(lang)}">Voltar ao livro</a>`}<a class="scene-link" href="#/c/${lang}">Aulas de ${escape(languages[lang].name)}</a></div></section>`;
+      <div class="scene-actions">${next ? `<a class="scene-action" href="${path(lang, next.id)}">Próxima cena ${materialIcon('arrow_forward')}</a>` : `<a class="scene-action" href="${dir(lang)}">Voltar ao livro</a>`}<a class="scene-link" href="#/c/${lang}">Aulas de ${escape(languages[lang].name)}</a></div></section>`;
   }
   function marketShelf(lang, redraw, advance) {
     const items = ['apple', 'water', 'tea'];
@@ -208,7 +208,7 @@ window.createSceneViews = function ({ app, languages, order, state, save, escape
     loadAudio(lang, chapter.level);
     let step = saved.steps[id] || 0;
     const redraw = (panel, line, focus = false) => {
-      frame(`<article class="scene-episode"><header class="scene-episode-header"><a class="scene-link" href="${dir(lang)}">← Voltar ao livro</a>
+      frame(`<article class="scene-episode"><header class="scene-episode-header"><a class="scene-link" href="${dir(lang)}">${materialIcon('arrow_back')} Voltar ao livro</a>
         <p class="scene-overline">${escape(languages[lang].name)} · Cena ${chapters.indexOf(chapter) + 1} de ${chapters.length}</p><h1>${escape(chapter.title)}</h1><p>${escape(chapter.intro)}</p></header>
         ${inMarket ? marketArt() : chapter.id === 'a1-0' || chapter.id === 'a1-3' || chapter.id === 'c1-5' ? `<figure class="scene-market-art"><img src="${asset('cafe')}" width="1400" height="933" alt="Lia, Kai e Celeste no café do bairro"></figure>` : ''}
         <div class="scene-stage">${setting(chapter, line)}${panel}</div>${lessonNotes(chapter, lesson, lang)}</article>`);
